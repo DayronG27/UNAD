@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Ration Shop — Fondo Solidario de Alimentos</title>
+  <title>Fondo Solidario de Alimentos</title>
   <style>
     :root {
       --azul-oscuro: #0b2545;
@@ -55,8 +55,8 @@
       display: flex;
     }
 
-    /* ---------- INICIO DE SESION ---------- */
-    .login-wrap {
+    /* ---------- ACCESO, REGISTRO Y RECUPERACION ---------- */
+    .auth-wrap {
       width: 100%;
       background: linear-gradient(180deg, #ffffff 0%, #eff5fc 100%);
       display: flex;
@@ -65,7 +65,7 @@
       padding: 24px 44px;
     }
 
-    .login-header {
+    .auth-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -79,7 +79,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--azul-oscuro);
     }
 
@@ -95,7 +95,7 @@
       box-shadow: 0 6px 14px rgba(19, 64, 116, 0.25);
     }
 
-    .login-grid {
+    .auth-grid {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
       gap: 44px;
@@ -105,7 +105,7 @@
       width: 100%;
     }
 
-    .login-banner {
+    .auth-banner {
       background: linear-gradient(155deg, var(--azul-oscuro) 0%, var(--azul-principal) 58%, var(--azul-acento) 100%);
       color: #ffffff;
       border-radius: 24px;
@@ -130,13 +130,13 @@
       font-weight: 700;
     }
 
-    .login-banner h1 {
+    .auth-banner h1 {
       font-size: 40px;
       line-height: 1.08;
       margin: 14px 0 12px;
     }
 
-    .login-banner p {
+    .auth-banner p {
       color: #dcebff;
       font-size: 14px;
       max-width: 390px;
@@ -167,12 +167,12 @@
       flex-shrink: 0;
     }
 
-    .login-form {
+    .auth-card {
       background: var(--blanco);
       border: 1px solid var(--borde);
       border-radius: 22px;
       padding: 28px;
-      max-width: 460px;
+      max-width: 470px;
       width: 100%;
       box-shadow: var(--sombra);
     }
@@ -188,8 +188,8 @@
       gap: 6px;
     }
 
-    .login-form h2 {
-      font-size: 32px;
+    .auth-card h2 {
+      font-size: 30px;
       margin: 6px 0;
       color: var(--azul-oscuro);
     }
@@ -248,7 +248,7 @@
       border-radius: 10px;
       background: #ffffff;
       font-size: 14px;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
       color: var(--texto);
     }
 
@@ -271,14 +271,14 @@
     .hint {
       font-size: 12px;
       color: var(--gris);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .otp-row {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 6px;
-      margin: 8px 0 12px;
+      margin: 6px 0 12px;
       width: 100%;
     }
 
@@ -364,7 +364,30 @@
       background: #d9e8fc;
     }
 
-    .login-footer {
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--azul-acento);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .auth-footer {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
@@ -391,7 +414,7 @@
       gap: 10px;
       padding: 4px 8px 18px;
       font-weight: 700;
-      font-size: 17px;
+      font-size: 16px;
     }
 
     .side-brand .logo-icon {
@@ -785,7 +808,7 @@
     }
 
     @media (max-width: 920px) {
-      .login-grid,
+      .auth-grid,
       .quick-grid,
       .cupo-banner,
       .cart-layout,
@@ -800,11 +823,11 @@
         display: none;
       }
 
-      .login-wrap {
+      .auth-wrap {
         padding: 18px;
       }
 
-      .login-form {
+      .auth-card {
         max-width: 100%;
       }
     }
@@ -832,6 +855,12 @@
     </symbol>
     <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+    </symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M19 8v6"/><path d="M16 11h6"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2"/><path d="M17 6l3 3"/>
     </symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
@@ -892,19 +921,19 @@
     </symbol>
   </svg>
 
-  <!-- INICIO DE SESION -->
+  <!-- 1 · INICIO DE SESION -->
   <section id="screen-login" class="screen active">
-    <div class="login-wrap">
-      <div class="login-header">
+    <div class="auth-wrap">
+      <div class="auth-header">
         <div class="logo-box">
-          <div class="logo-icon">eR</div>
-          <span>e-Ration Shop</span>
+          <div class="logo-icon">FS</div>
+          <span>Fondo Solidario</span>
         </div>
-        <span>Prototipo académico · UNAD</span>
+        <span>Acceso de usuarios</span>
       </div>
 
-      <div class="login-grid">
-        <div class="login-banner">
+      <div class="auth-grid">
+        <div class="auth-banner">
           <div>
             <span class="pill-light">
               <svg class="ico"><use href="#i-wallet"/></svg> CUPO MENSUAL EN DINERO ACTIVO
@@ -928,7 +957,7 @@
           </div>
         </div>
 
-        <div class="login-form">
+        <div class="auth-card">
           <div class="eyebrow">
             <svg class="ico"><use href="#i-wallet"/></svg> Acceso al portal
           </div>
@@ -969,12 +998,191 @@
           <button type="button" id="loginSubmitBtn" class="btn-soft" onclick="loginAndEnter()">
             Ingresar al panel <svg class="ico"><use href="#i-arrow"/></svg>
           </button>
+
+          <div class="auth-links">
+            <button type="button" class="link-btn" onclick="goScreen('registro')">
+              <svg class="ico"><use href="#i-user-plus"/></svg> Crear usuario
+            </button>
+            <button type="button" class="link-btn" onclick="goScreen('recuperar')">
+              <svg class="ico"><use href="#i-key"/></svg> Recuperar contraseña
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="login-footer">
+      <div class="auth-footer">
         <span>Fondo solidario de alimentos · Cupo en dinero</span>
-        <span>Versión interactiva para sustentación</span>
+        <span>Gestión comunitaria de raciones</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · CREAR USUARIO -->
+  <section id="screen-registro" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-header">
+        <div class="logo-box">
+          <div class="logo-icon">FS</div>
+          <span>Fondo Solidario</span>
+        </div>
+        <span>Registro de cuenta</span>
+      </div>
+
+      <div class="auth-grid">
+        <div class="auth-banner">
+          <div>
+            <span class="pill-light">
+              <svg class="ico"><use href="#i-user-plus"/></svg> NUEVO REGISTRO
+            </span>
+            <h1>Crea tu cuenta de acceso</h1>
+            <p>Registra tus datos básicos y define una clave numérica de 6 dígitos para administrar tu cupo y tus turnos.</p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-img-box">
+              <svg width="78" height="62"><use href="#img-hero-cart"/></svg>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:12px; font-weight:700; color:#e6f0fc; margin-bottom:6px;">
+                ¿Ya tienes una cuenta registrada?
+              </div>
+              <button type="button" class="btn-secondary" onclick="goScreen('login')">
+                Volver a iniciar sesión <svg class="ico"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="eyebrow">
+            <svg class="ico"><use href="#i-user-plus"/></svg> Registro de usuario
+          </div>
+          <h2>Crear usuario</h2>
+          <p class="sub">Completa los campos para activar tu perfil en el sistema.</p>
+
+          <label class="field-label" for="regNombre">Nombre completo</label>
+          <input id="regNombre" class="input-box" type="text" placeholder="Ej. Mariana Gómez" oninput="clearRegMessages()" />
+
+          <label class="field-label" for="regDoc">Documento o correo</label>
+          <input id="regDoc" class="input-box" type="text" placeholder="Ej. 1098765432" oninput="clearRegMessages()" />
+
+          <label class="field-label" for="regRol">Tipo de usuario</label>
+          <select id="regRol" class="input-box" onchange="clearRegMessages()">
+            <option value="Beneficiario">Beneficiario</option>
+            <option value="Punto">Punto</option>
+            <option value="Admin">Admin</option>
+          </select>
+
+          <label class="field-label" for="regClave">Clave numérica (6 dígitos)</label>
+          <input id="regClave" class="input-box" type="password" inputmode="numeric" maxlength="6" placeholder="6 dígitos" oninput="clearRegMessages()" />
+
+          <label class="field-label" for="regClaveConfirm">Confirmar clave (6 dígitos)</label>
+          <input id="regClaveConfirm" class="input-box" type="password" inputmode="numeric" maxlength="6" placeholder="Repite los 6 dígitos" oninput="clearRegMessages()" />
+
+          <div class="alert-warn" id="regErrorAlert">
+            <svg class="ico"><use href="#i-alert"/></svg>
+            <span id="regErrorText">Revisa los campos del formulario.</span>
+          </div>
+
+          <div class="alert-ok" id="regSuccessAlert">
+            <svg class="ico"><use href="#i-check"/></svg>
+            <span id="regSuccessText">Usuario creado correctamente. Ya puedes iniciar sesión.</span>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="registerUser()">
+            <svg class="ico"><use href="#i-check"/></svg> Crear cuenta
+          </button>
+
+          <div class="auth-links">
+            <button type="button" class="link-btn" onclick="goScreen('login')">Iniciar sesión</button>
+            <button type="button" class="link-btn" onclick="goScreen('recuperar')">Recuperar contraseña</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        <span>Fondo solidario de alimentos · Registro de usuarios</span>
+        <span>Acceso seguro con clave de 6 dígitos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · RECUPERAR CONTRASEÑA -->
+  <section id="screen-recuperar" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-header">
+        <div class="logo-box">
+          <div class="logo-icon">FS</div>
+          <span>Fondo Solidario</span>
+        </div>
+        <span>Restablecimiento de clave</span>
+      </div>
+
+      <div class="auth-grid">
+        <div class="auth-banner">
+          <div>
+            <span class="pill-light">
+              <svg class="ico"><use href="#i-key"/></svg> RECUPERACIÓN DE ACCESO
+            </span>
+            <h1>Recupera tu contraseña</h1>
+            <p>Valida tu documento o correo y establece una nueva clave numérica de 6 dígitos para volver a entrar.</p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-img-box">
+              <svg width="78" height="62"><use href="#img-hero-cart"/></svg>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:12px; font-weight:700; color:#e6f0fc; margin-bottom:6px;">
+                ¿Recordaste tu clave actual?
+              </div>
+              <button type="button" class="btn-secondary" onclick="goScreen('login')">
+                Ir al inicio de sesión <svg class="ico"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="eyebrow">
+            <svg class="ico"><use href="#i-key"/></svg> Restablecer clave
+          </div>
+          <h2>Recuperar contraseña</h2>
+          <p class="sub">Ingresa tu documento o correo y define tu nueva clave de 6 dígitos.</p>
+
+          <label class="field-label" for="recDoc">Documento o correo registrado</label>
+          <input id="recDoc" class="input-box" type="text" placeholder="Ej. 1052345678" oninput="clearRecMessages()" />
+
+          <label class="field-label" for="recNuevaClave">Nueva clave (6 dígitos)</label>
+          <input id="recNuevaClave" class="input-box" type="password" inputmode="numeric" maxlength="6" placeholder="6 dígitos" oninput="clearRecMessages()" />
+
+          <label class="field-label" for="recConfirmClave">Confirmar nueva clave (6 dígitos)</label>
+          <input id="recConfirmClave" class="input-box" type="password" inputmode="numeric" maxlength="6" placeholder="Repite los 6 dígitos" oninput="clearRecMessages()" />
+
+          <div class="alert-warn" id="recErrorAlert">
+            <svg class="ico"><use href="#i-alert"/></svg>
+            <span id="recErrorText">Completa todos los campos correctamente.</span>
+          </div>
+
+          <div class="alert-ok" id="recSuccessAlert">
+            <svg class="ico"><use href="#i-check"/></svg>
+            <span id="recSuccessText">Contraseña actualizada. Ahora puedes iniciar sesión con tu nueva clave.</span>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="recoverPassword()">
+            <svg class="ico"><use href="#i-check"/></svg> Guardar nueva contraseña
+          </button>
+
+          <div class="auth-links">
+            <button type="button" class="link-btn" onclick="goScreen('login')">Volver a iniciar sesión</button>
+            <button type="button" class="link-btn" onclick="goScreen('registro')">Crear usuario</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        <span>Fondo solidario de alimentos · Recuperación de clave</span>
+        <span>Actualización inmediata de acceso</span>
       </div>
     </div>
   </section>
@@ -984,8 +1192,8 @@
     <aside class="sidebar">
       <div>
         <div class="side-brand">
-          <div class="logo-icon">eR</div>
-          <span>e-Ration Shop</span>
+          <div class="logo-icon">FS</div>
+          <span>Fondo Solidario</span>
         </div>
 
         <div class="side-sec">Menú principal</div>
@@ -1038,7 +1246,7 @@
         <div class="eyebrow">
           <svg class="ico"><use href="#i-grid"/></svg> Panel principal
         </div>
-        <h1>Bienvenido a e-Ration Shop</h1>
+        <h1>Bienvenido al Fondo Solidario</h1>
         <p class="sub">Revisa tu cupo en dinero disponible y accede a tu carrito, turno o historial.</p>
 
         <div class="cupo-banner">
@@ -1201,14 +1409,14 @@
             </thead>
             <tbody id="historyBody">
               <tr>
-                <td><strong>#ER-104</strong></td>
+                <td><strong>#FS-104</strong></td>
                 <td>2026-11-10</td>
                 <td>Centro Norte</td>
                 <td>Carrito confirmado ($16.000)</td>
                 <td><span class="badge-ok"><svg class="ico"><use href="#i-check"/></svg> Entregado</span></td>
               </tr>
               <tr>
-                <td><strong>#ER-098</strong></td>
+                <td><strong>#FS-098</strong></td>
                 <td>2026-10-12</td>
                 <td>Centro Norte</td>
                 <td>Carrito confirmado ($12.000)</td>
@@ -1223,10 +1431,11 @@
 
   <script>
     const CUPO_TOTAL = 120000;
-    const CLAVE_SECRETA = "000000";
+    let claveValida = "000000";
     let cupoDisponible = 92000;
     let rolActual = "Beneficiario";
     let franjaSeleccionada = "08:00 AM - 09:30 AM";
+    const usuariosRegistrados = {};
 
     const productos = [
       { img: "img-arroz", nombre: "Arroz blanco (bolsa 2 kg)", precio: 7500, qty: 1 },
@@ -1302,7 +1511,10 @@
         return;
       }
 
-      if (enteredCode !== CLAVE_SECRETA) {
+      const userRecord = usuariosRegistrados[docVal.toLowerCase()];
+      const expectedKey = userRecord ? userRecord.clave : claveValida;
+
+      if (enteredCode !== expectedKey) {
         showLoginError("Clave incorrecta. Verifica los 6 dígitos ingresados e inténtalo de nuevo.", false, true);
         boxes.forEach((b) => (b.value = ""));
         document.getElementById("loginSubmitBtn").classList.remove("ready");
@@ -1311,36 +1523,134 @@
       }
 
       clearLoginError();
+      const finalRole = userRecord ? userRecord.rol : rolActual;
       document.getElementById("topDoc").textContent = docVal;
-      document.getElementById("topRoleText").textContent = rolActual;
+      document.getElementById("topRoleText").textContent = finalRole;
       goScreen("panel");
     }
 
-    function goScreen(target) {
-      const loginScreen = document.getElementById("screen-login");
-      const appScreen = document.getElementById("screen-app");
+    function clearRegMessages() {
+      document.getElementById("regErrorAlert").style.display = "none";
+      document.getElementById("regSuccessAlert").style.display = "none";
+      ["regNombre", "regDoc", "regClave", "regClaveConfirm"].forEach((id) => {
+        document.getElementById(id).classList.remove("error-field");
+      });
+    }
 
-      if (target === "login") {
-        loginScreen.classList.add("active");
-        appScreen.classList.remove("active");
+    function showRegError(msg, fieldId) {
+      clearRegMessages();
+      document.getElementById("regErrorText").textContent = msg;
+      document.getElementById("regErrorAlert").style.display = "flex";
+      if (fieldId) {
+        const el = document.getElementById(fieldId);
+        el.classList.add("error-field");
+        el.focus();
+      }
+    }
+
+    function registerUser() {
+      const nombre = document.getElementById("regNombre").value.trim();
+      const doc = document.getElementById("regDoc").value.trim();
+      const rol = document.getElementById("regRol").value;
+      const clave = document.getElementById("regClave").value.replace(/[^0-9]/g, "");
+      const confirm = document.getElementById("regClaveConfirm").value.replace(/[^0-9]/g, "");
+
+      if (!nombre) {
+        showRegError("Escribe tu nombre completo para crear el usuario.", "regNombre");
+        return;
+      }
+      if (!doc) {
+        showRegError("Ingresa un documento o correo válido.", "regDoc");
+        return;
+      }
+      if (clave.length !== 6) {
+        showRegError("La clave debe tener exactamente 6 dígitos numéricos.", "regClave");
+        return;
+      }
+      if (clave !== confirm) {
+        showRegError("Las claves ingresadas no coinciden.", "regClaveConfirm");
         return;
       }
 
-      loginScreen.classList.remove("active");
-      appScreen.classList.add("active");
+      clearRegMessages();
+      usuariosRegistrados[doc.toLowerCase()] = { nombre, doc, rol, clave };
+      claveValida = clave;
+      document.getElementById("docInput").value = doc;
+      document.getElementById("regSuccessText").textContent =
+        "Usuario creado para " + nombre + ". Ya puedes iniciar sesión con tu documento y clave.";
+      document.getElementById("regSuccessAlert").style.display = "flex";
+    }
 
-      const views = ["panel", "carrito", "turno", "historial"];
-      views.forEach((v) => {
-        const el = document.getElementById("view-" + v);
-        if (el) el.style.display = v === target ? "block" : "none";
+    function clearRecMessages() {
+      document.getElementById("recErrorAlert").style.display = "none";
+      document.getElementById("recSuccessAlert").style.display = "none";
+      ["recDoc", "recNuevaClave", "recConfirmClave"].forEach((id) => {
+        document.getElementById(id).classList.remove("error-field");
+      });
+    }
+
+    function showRecError(msg, fieldId) {
+      clearRecMessages();
+      document.getElementById("recErrorText").textContent = msg;
+      document.getElementById("recErrorAlert").style.display = "flex";
+      if (fieldId) {
+        const el = document.getElementById(fieldId);
+        el.classList.add("error-field");
+        el.focus();
+      }
+    }
+
+    function recoverPassword() {
+      const doc = document.getElementById("recDoc").value.trim();
+      const nueva = document.getElementById("recNuevaClave").value.replace(/[^0-9]/g, "");
+      const confirmar = document.getElementById("recConfirmClave").value.replace(/[^0-9]/g, "");
+
+      if (!doc) {
+        showRecError("Ingresa tu documento o correo para recuperar la contraseña.", "recDoc");
+        return;
+      }
+      if (nueva.length !== 6) {
+        showRecError("La nueva clave debe tener exactamente 6 dígitos numéricos.", "recNuevaClave");
+        return;
+      }
+      if (nueva !== confirmar) {
+        showRecError("La confirmación no coincide con la nueva clave.", "recConfirmClave");
+        return;
+      }
+
+      clearRecMessages();
+      claveValida = nueva;
+      if (usuariosRegistrados[doc.toLowerCase()]) {
+        usuariosRegistrados[doc.toLowerCase()].clave = nueva;
+      }
+      document.getElementById("docInput").value = doc;
+      document.getElementById("recSuccessText").textContent =
+        "Contraseña actualizada para " + doc + ". Ya puedes iniciar sesión.";
+      document.getElementById("recSuccessAlert").style.display = "flex";
+    }
+
+    function goScreen(target) {
+      const screens = ["login", "registro", "recuperar", "app"];
+      screens.forEach((s) => {
+        const el = document.getElementById("screen-" + s);
+        if (el) el.classList.toggle("active", s === target);
       });
 
-      document.querySelectorAll(".menu-item[data-nav]").forEach((m) => {
-        m.classList.toggle("active", m.dataset.nav === target);
-      });
+      if (["panel", "carrito", "turno", "historial"].includes(target)) {
+        document.getElementById("screen-app").classList.add("active");
+        const views = ["panel", "carrito", "turno", "historial"];
+        views.forEach((v) => {
+          const el = document.getElementById("view-" + v);
+          if (el) el.style.display = v === target ? "block" : "none";
+        });
 
-      renderCupoStats();
-      if (target === "carrito") renderProducts();
+        document.querySelectorAll(".menu-item[data-nav]").forEach((m) => {
+          m.classList.toggle("active", m.dataset.nav === target);
+        });
+
+        renderCupoStats();
+        if (target === "carrito") renderProducts();
+      }
     }
 
     function renderCupoStats() {
@@ -1440,7 +1750,7 @@
 
       const tbody = document.getElementById("historyBody");
       const tr = document.createElement("tr");
-      const code = "#ER-" + Math.floor(110 + Math.random() * 890);
+      const code = "#FS-" + Math.floor(110 + Math.random() * 890);
       const sede = document.getElementById("sedeSelect").value;
       tr.innerHTML = `
         <td><strong>${code}</strong></td>
@@ -1492,7 +1802,7 @@
 
       const tbody = document.getElementById("historyBody");
       const tr = document.createElement("tr");
-      const code = "#ER-" + Math.floor(110 + Math.random() * 890);
+      const code = "#FS-" + Math.floor(110 + Math.random() * 890);
       tr.innerHTML = `
         <td><strong>${code}</strong></td>
         <td>${fecha}</td>
