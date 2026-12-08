@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Ration Shop — Prototipo de Cupo y Carrito</title>
+  <title>e-Ration Shop — Fondo Solidario de Alimentos</title>
   <style>
     :root {
       --azul-oscuro: #0b2545;
@@ -46,56 +46,9 @@
       flex-shrink: 0;
     }
 
-    /* Barra superior compacta para cambiar de vista en la demo */
-    .demo-bar {
-      background: var(--azul-oscuro);
-      color: #e6effa;
-      padding: 7px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .demo-label {
-      color: #b7d0ee;
-      font-weight: 600;
-      margin-right: 4px;
-    }
-
-    .demo-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-    }
-
-    .demo-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .demo-btn.active {
-      background: var(--blanco);
-      color: var(--azul-principal);
-      font-weight: 700;
-      border-color: var(--blanco);
-    }
-
     .screen {
       display: none;
-      min-height: calc(100vh - 40px);
+      min-height: 100vh;
     }
 
     .screen.active {
@@ -109,7 +62,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 22px 44px;
+      padding: 24px 44px;
     }
 
     .login-header {
@@ -148,7 +101,7 @@
       gap: 44px;
       align-items: center;
       max-width: 1140px;
-      margin: 16px auto;
+      margin: 18px auto;
       width: 100%;
     }
 
@@ -156,7 +109,7 @@
       background: linear-gradient(155deg, var(--azul-oscuro) 0%, var(--azul-principal) 58%, var(--azul-acento) 100%);
       color: #ffffff;
       border-radius: 24px;
-      padding: 32px;
+      padding: 34px;
       min-height: 470px;
       display: flex;
       flex-direction: column;
@@ -178,9 +131,9 @@
     }
 
     .login-banner h1 {
-      font-size: 38px;
+      font-size: 40px;
       line-height: 1.08;
-      margin: 14px 0 10px;
+      margin: 14px 0 12px;
     }
 
     .login-banner p {
@@ -860,9 +813,6 @@
 <body>
   <!-- ÍCONOS E ILUSTRACIONES SVG -->
   <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
-    </symbol>
     <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
       <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
@@ -942,26 +892,6 @@
     </symbol>
   </svg>
 
-  <!-- BARRA SUPERIOR DE CAMBIO DE PANTALLA -->
-  <div class="demo-bar">
-    <span class="demo-label">Vistas:</span>
-    <button type="button" class="demo-btn active" data-screen="login" onclick="goScreen('login')">
-      <svg class="ico"><use href="#i-home"/></svg> Inicio
-    </button>
-    <button type="button" class="demo-btn" data-screen="panel" onclick="goScreen('panel')">
-      <svg class="ico"><use href="#i-grid"/></svg> Panel
-    </button>
-    <button type="button" class="demo-btn" data-screen="carrito" onclick="goScreen('carrito')">
-      <svg class="ico"><use href="#i-cart"/></svg> Carrito
-    </button>
-    <button type="button" class="demo-btn" data-screen="turno" onclick="goScreen('turno')">
-      <svg class="ico"><use href="#i-calendar"/></svg> Turno
-    </button>
-    <button type="button" class="demo-btn" data-screen="historial" onclick="goScreen('historial')">
-      <svg class="ico"><use href="#i-history"/></svg> Historial
-    </button>
-  </div>
-
   <!-- INICIO DE SESION -->
   <section id="screen-login" class="screen active">
     <div class="login-wrap">
@@ -979,7 +909,7 @@
             <span class="pill-light">
               <svg class="ico"><use href="#i-wallet"/></svg> CUPO MENSUAL EN DINERO ACTIVO
             </span>
-            <h1>Tu saldo de ración, claro y sin filas.</h1>
+            <h1>Fondo solidario de alimentos</h1>
             <p>Consulta tu cupo en dinero, agrega productos a tu carrito, agenda tu retiro y revisa tu historial.</p>
           </div>
 
@@ -1043,7 +973,7 @@
       </div>
 
       <div class="login-footer">
-        <span>Sistema de raciones comunitarias · Cupo en dinero</span>
+        <span>Fondo solidario de alimentos · Cupo en dinero</span>
         <span>Versión interactiva para sustentación</span>
       </div>
     </div>
@@ -1389,10 +1319,6 @@
     function goScreen(target) {
       const loginScreen = document.getElementById("screen-login");
       const appScreen = document.getElementById("screen-app");
-
-      document.querySelectorAll(".demo-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.screen === target);
-      });
 
       if (target === "login") {
         loginScreen.classList.add("active");
