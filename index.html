@@ -3,39 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Ration Shop — Prototipo Completo</title>
+  <title>e-Ration Shop — Prototipo Azul y Blanco</title>
   <style>
     :root {
-      --bosque: #0f3528;
-      --bosque-2: #174937;
-      --menta: #cfe9b8;
-      --menta-suave: #e6f2e9;
-      --crema: #f7f6f1;
+      --azul-oscuro: #0b2545;
+      --azul-principal: #134074;
+      --azul-acento: #1d6fd6;
+      --azul-claro: #e7f0fc;
+      --azul-hielo: #f4f8fd;
       --blanco: #ffffff;
-      --borde: #e1e5df;
-      --texto: #19241f;
-      --gris: #5c6a63;
-      --amarena: #9e472a;
-      --amarena-bg: #f9ebe6;
-      --exito: #1f6e43;
-      --exito-bg: #e3f4ea;
+      --borde: #dbe5f1;
+      --texto: #0f1f33;
+      --gris: #546982;
+      --exito: #0f766e;
+      --exito-bg: #e6f7f5;
+      --alerta: #b42318;
+      --alerta-bg: #fef3f2;
+      --sombra: 0 10px 28px rgba(11, 37, 69, 0.07);
     }
 
     * {
       box-sizing: border-box;
-      font-family: "Segoe UI", Arial, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     }
 
     body {
       margin: 0;
-      background: var(--crema);
+      background: var(--azul-hielo);
       color: var(--texto);
     }
 
-    /* Barra superior para cambiar de pantalla como prototipo */
+    .ico {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .ico-lg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Barra superior de prototipo */
     .demo-bar {
-      background: #13221c;
-      color: #dce7e1;
+      background: var(--azul-oscuro);
+      color: #e6effa;
       padding: 8px 16px;
       display: flex;
       flex-wrap: wrap;
@@ -44,29 +58,33 @@
       font-size: 12px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .demo-btn {
-      background: #233a31;
-      color: #fff;
-      border: 1px solid #355447;
-      padding: 5px 10px;
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 11px;
+      border-radius: 7px;
       cursor: pointer;
       font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.15s ease;
     }
 
     .demo-btn:hover {
-      background: #2d4b3f;
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .demo-btn.active {
-      background: var(--menta);
-      color: var(--bosque);
+      background: var(--blanco);
+      color: var(--azul-principal);
       font-weight: 700;
-      border-color: var(--menta);
+      border-color: var(--blanco);
     }
 
     .screen {
@@ -81,19 +99,20 @@
     /* ---------- 01 · INICIO DE SESION ---------- */
     .login-wrap {
       width: 100%;
-      background: #faf8f3;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f6fc 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 24px 48px;
+      padding: 22px 44px;
     }
 
     .login-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
+      color: var(--gris);
     }
 
     .logo-box {
@@ -102,132 +121,160 @@
       gap: 10px;
       font-weight: 700;
       font-size: 18px;
+      color: var(--azul-oscuro);
     }
 
     .logo-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--bosque);
-      color: var(--menta);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--azul-acento), var(--azul-oscuro));
+      color: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 700;
+      box-shadow: 0 6px 14px rgba(19, 64, 116, 0.25);
     }
 
     .login-grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 56px;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
       align-items: center;
       max-width: 1120px;
-      margin: 18px auto;
+      margin: 16px auto;
       width: 100%;
     }
 
     .login-banner {
-      background: var(--bosque);
-      color: #fff;
+      background: linear-gradient(155deg, var(--azul-oscuro) 0%, var(--azul-principal) 60%, var(--azul-acento) 100%);
+      color: #ffffff;
       border-radius: 24px;
-      padding: 36px;
-      min-height: 490px;
+      padding: 34px;
+      min-height: 460px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: var(--sombra);
     }
 
-    .pill-dark {
-      display: inline-block;
-      background: #1d4d3c;
-      color: var(--menta);
+    .pill-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 11px;
       letter-spacing: 0.5px;
       font-weight: 700;
+      backdrop-filter: blur(6px);
     }
 
     .login-banner h1 {
-      font-size: 44px;
-      line-height: 1.06;
+      font-size: 40px;
+      line-height: 1.08;
       margin: 14px 0;
     }
 
     .login-banner p {
-      color: #cfe0d8;
+      color: #dcebff;
       font-size: 14px;
       max-width: 360px;
       line-height: 1.5;
     }
 
     .basket-art {
-      background: radial-gradient(circle at center, #a9cf93 0 95px, transparent 96px);
-      border-radius: 18px;
-      padding: 22px;
-      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .basket-box {
-      display: inline-flex;
-      gap: 10px;
-      align-items: center;
-      background: #c57b3c;
-      padding: 16px 24px;
-      border-radius: 10px 10px 24px 24px;
-      color: #fff;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    .basket-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .basket-tag {
+      background: #ffffff;
+      color: var(--azul-principal);
+      padding: 5px 10px;
+      border-radius: 999px;
     }
 
     .login-form {
-      max-width: 440px;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 22px;
+      padding: 28px;
+      max-width: 460px;
       width: 100%;
+      box-shadow: var(--sombra);
     }
 
     .eyebrow {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--bosque-2);
+      letter-spacing: 0.9px;
+      color: var(--azul-acento);
       text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .login-form h2 {
-      font-size: 36px;
+      font-size: 32px;
       margin: 6px 0;
+      color: var(--azul-oscuro);
     }
 
     .sub {
       color: var(--gris);
       font-size: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       line-height: 1.45;
     }
 
     .role-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: #edf1ec;
+      background: var(--azul-hielo);
+      border: 1px solid var(--borde);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 11px;
       margin-bottom: 16px;
+      gap: 4px;
     }
 
     .role-tab {
       border: none;
       background: transparent;
-      padding: 8px;
+      padding: 8px 6px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
       font-size: 13px;
       color: var(--gris);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .role-tab.active {
-      background: #fff;
-      color: var(--texto);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      background: var(--blanco);
+      color: var(--azul-principal);
+      box-shadow: 0 2px 6px rgba(19, 64, 116, 0.1);
     }
 
     .field-label {
@@ -235,16 +282,24 @@
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 6px;
+      color: var(--azul-oscuro);
     }
 
     .input-box {
       width: 100%;
       padding: 11px 14px;
-      border: 1px solid #d5dcd6;
+      border: 1px solid var(--borde);
       border-radius: 10px;
-      background: #fff;
+      background: #ffffff;
       font-size: 14px;
       margin-bottom: 6px;
+      color: var(--texto);
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: var(--azul-acento);
+      box-shadow: 0 0 0 3px rgba(29, 111, 214, 0.14);
     }
 
     .hint {
@@ -253,65 +308,94 @@
       margin-bottom: 14px;
     }
 
-    .btn-primary {
-      width: 100%;
-      background: var(--bosque-2);
-      color: #fff;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover {
-      background: var(--bosque);
-    }
-
-    .btn-secondary {
-      background: var(--menta-suave);
-      color: var(--bosque);
-      border: 1px solid #b9d8c3;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
     .otp-row {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin: 10px 0 14px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      margin: 8px 0 16px;
+      width: 100%;
     }
 
     .otp-box {
-      height: 44px;
+      width: 100%;
+      min-width: 0;
+      height: 42px;
       text-align: center;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      border: 1px solid #d5dcd6;
-      border-radius: 10px;
-      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      background: var(--azul-hielo);
+      color: var(--azul-oscuro);
+    }
+
+    .otp-box:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--azul-acento);
+      box-shadow: 0 0 0 3px rgba(29, 111, 214, 0.15);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--azul-principal), var(--azul-acento));
+      color: #ffffff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(29, 111, 214, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
     }
 
     .btn-soft {
       width: 100%;
-      background: #e5ebe7;
-      color: #7c8b84;
+      background: #e2ebf5;
+      color: #6b8099;
       border: none;
       padding: 12px 18px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn-soft.ready {
-      background: var(--bosque);
-      color: #fff;
+      background: linear-gradient(135deg, var(--azul-principal), var(--azul-acento));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(29, 111, 214, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--azul-claro);
+      color: var(--azul-principal);
+      border: 1px solid #c6daf5;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-secondary:hover {
+      background: #d9e8fc;
     }
 
     .login-footer {
@@ -319,13 +403,15 @@
       justify-content: space-between;
       font-size: 12px;
       color: var(--gris);
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    /* ---------- LAYOUT INTERNO (02 a 05) ---------- */
+    /* ---------- SHELL INTERNO ---------- */
     .sidebar {
-      width: 240px;
-      background: var(--bosque);
-      color: #fff;
+      width: 248px;
+      background: linear-gradient(180deg, var(--azul-oscuro) 0%, var(--azul-principal) 100%);
+      color: #ffffff;
       padding: 20px 14px;
       display: flex;
       flex-direction: column;
@@ -337,21 +423,22 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 8px 20px;
+      padding: 4px 8px 18px;
       font-weight: 700;
       font-size: 17px;
     }
 
     .side-brand .logo-icon {
-      background: var(--menta);
-      color: var(--bosque);
+      background: #ffffff;
+      color: var(--azul-principal);
+      box-shadow: none;
     }
 
     .side-sec {
       font-size: 10px;
       letter-spacing: 1px;
-      color: #8fb0a2;
-      padding: 10px 10px 8px;
+      color: #a9c6e8;
+      padding: 12px 10px 7px;
       font-weight: 700;
       text-transform: uppercase;
     }
@@ -360,31 +447,33 @@
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
       border: none;
       border-radius: 10px;
       background: transparent;
-      color: #d6e5de;
+      color: #e3eefb;
       font-size: 13px;
       text-align: left;
       cursor: pointer;
       margin-bottom: 4px;
+      transition: all 0.15s ease;
     }
 
     .menu-item:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.12);
     }
 
     .menu-item.active {
-      background: var(--menta);
-      color: var(--bosque);
+      background: #ffffff;
+      color: var(--azul-principal);
       font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     }
 
     .side-card {
-      background: #174535;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
       padding: 12px;
       font-size: 12px;
@@ -392,7 +481,7 @@
     }
 
     .side-card small {
-      color: #9ec0b1;
+      color: #c2d9f2;
       display: block;
       font-size: 10px;
       margin-bottom: 3px;
@@ -406,7 +495,7 @@
     }
 
     .topbar {
-      background: #faf9f5;
+      background: var(--blanco);
       border-bottom: 1px solid var(--borde);
       padding: 12px 28px;
       display: flex;
@@ -426,11 +515,14 @@
     }
 
     .avatar-chip {
-      background: var(--menta-suave);
-      color: var(--bosque);
+      background: var(--azul-claro);
+      color: var(--azul-principal);
       padding: 5px 12px;
       border-radius: 999px;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .page {
@@ -440,40 +532,42 @@
     }
 
     .page h1 {
-      font-size: 32px;
+      font-size: 30px;
       margin: 4px 0 6px;
+      color: var(--azul-oscuro);
     }
 
     /* 02 · Panel principal */
     .cupo-banner {
-      background: var(--bosque);
-      color: #fff;
-      border-radius: 20px;
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-principal) 55%, var(--azul-acento) 100%);
+      color: #ffffff;
+      border-radius: 22px;
       padding: 28px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin: 18px 0 22px;
       gap: 20px;
+      box-shadow: var(--sombra);
     }
 
     .cupo-big {
-      font-size: 48px;
+      font-size: 46px;
       font-weight: 700;
       margin: 8px 0;
     }
 
     .cupo-big span {
       font-size: 20px;
-      color: var(--menta);
+      color: #cfe4ff;
       font-weight: 600;
     }
 
     .bar-track {
-      height: 7px;
+      height: 8px;
       width: 320px;
       max-width: 100%;
-      background: #265947;
+      background: rgba(255, 255, 255, 0.22);
       border-radius: 99px;
       overflow: hidden;
       margin: 10px 0;
@@ -482,21 +576,22 @@
     .bar-fill {
       height: 100%;
       width: 77%;
-      background: var(--menta);
+      background: #ffffff;
+      border-radius: 99px;
       transition: width 0.25s ease;
     }
 
     .grain-ring {
-      width: 126px;
-      height: 126px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
-      border: 1px solid rgba(207, 233, 184, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.35);
       display: grid;
       place-items: center;
-      background: radial-gradient(circle, rgba(207, 233, 184, 0.18), transparent 70%);
+      background: rgba(255, 255, 255, 0.14);
       font-size: 24px;
       font-weight: 700;
-      color: var(--menta);
+      color: #ffffff;
       flex-shrink: 0;
     }
 
@@ -510,20 +605,39 @@
     .quick-card {
       background: var(--blanco);
       border: 1px solid var(--borde);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 20px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.04);
     }
 
     .quick-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(15, 53, 40, 0.06);
+      border-color: var(--azul-acento);
+      box-shadow: var(--sombra);
+    }
+
+    .quick-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quick-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--azul-claro);
+      color: var(--azul-principal);
+      display: grid;
+      place-items: center;
     }
 
     .quick-card h3 {
-      margin: 6px 0;
+      margin: 10px 0 6px;
       font-size: 18px;
+      color: var(--azul-oscuro);
     }
 
     .quick-card p {
@@ -544,21 +658,41 @@
     .card-box {
       background: var(--blanco);
       border: 1px solid var(--borde);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.04);
     }
 
     .item-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 0;
+      padding: 13px 0;
       border-bottom: 1px solid var(--borde);
       gap: 12px;
     }
 
     .item-row:last-child {
       border-bottom: none;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .item-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--azul-hielo);
+      border: 1px solid var(--borde);
+      color: var(--azul-principal);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 12px;
     }
 
     .qty-controls {
@@ -572,19 +706,21 @@
       height: 30px;
       border-radius: 8px;
       border: 1px solid var(--borde);
-      background: var(--crema);
+      background: var(--azul-hielo);
+      color: var(--azul-oscuro);
       font-weight: 700;
       cursor: pointer;
     }
 
     .qty-btn:hover {
-      background: var(--menta-suave);
+      background: var(--azul-claro);
+      border-color: var(--azul-acento);
     }
 
     .alert-warn {
-      background: var(--amarena-bg);
-      color: var(--amarena);
-      border: 1px solid #e6bfb2;
+      background: var(--alerta-bg);
+      color: var(--alerta);
+      border: 1px solid #fecdca;
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 12px;
@@ -596,7 +732,7 @@
     .alert-ok {
       background: var(--exito-bg);
       color: var(--exito);
-      border: 1px solid #bce3cb;
+      border: 1px solid #b2e8e2;
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 12px;
@@ -610,33 +746,42 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin: 12px 0 18px;
+      margin: 10px 0 18px;
     }
 
     .slot-btn {
       padding: 10px;
       border-radius: 10px;
       border: 1px solid var(--borde);
-      background: var(--blanco);
+      background: var(--azul-hielo);
+      color: var(--azul-oscuro);
       cursor: pointer;
       font-weight: 600;
       font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .slot-btn.active {
-      background: var(--bosque);
-      color: #fff;
-      border-color: var(--bosque);
+      background: var(--azul-principal);
+      color: #ffffff;
+      border-color: var(--azul-principal);
     }
 
     /* 05 · Historial */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.04);
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--blanco);
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--borde);
     }
 
     th, td {
@@ -647,11 +792,15 @@
     }
 
     th {
-      background: #f1f4f1;
-      font-size: 12px;
+      background: var(--azul-hielo);
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--gris);
+      letter-spacing: 0.6px;
+      color: var(--azul-principal);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
     }
 
     .badge-ok {
@@ -661,9 +810,12 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .login-grid,
       .quick-grid,
       .cupo-banner,
@@ -679,19 +831,75 @@
       }
 
       .login-wrap {
-        padding: 20px;
+        padding: 18px;
+      }
+
+      .login-form {
+        max-width: 100%;
       }
     }
   </style>
 </head>
 <body>
+  <!-- ÍCONOS SVG REUTILIZABLES -->
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 10h12l-1.5 9h-9z"/><path d="M9 10l2-5"/><path d="M15 10l-2-5"/><path d="M4 10h16"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M3 10h18"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6L9 17l-5-5"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>
+    </symbol>
+  </svg>
+
+  <!-- BARRA SUPERIOR CONECTADA A TODAS LAS VISTAS -->
   <div class="demo-bar">
-    <strong>e-Ration Shop · Prototipo:</strong>
-    <button type="button" class="demo-btn active" data-screen="login" onclick="goScreen('login')">01 · Inicio</button>
-    <button type="button" class="demo-btn" data-screen="panel" onclick="goScreen('panel')">02 · Panel</button>
-    <button type="button" class="demo-btn" data-screen="canasta" onclick="goScreen('canasta')">03 · Canasta</button>
-    <button type="button" class="demo-btn" data-screen="turno" onclick="goScreen('turno')">04 · Turno</button>
-    <button type="button" class="demo-btn" data-screen="historial" onclick="goScreen('historial')">05 · Historial</button>
+    <strong>e-Ration Shop</strong>
+    <button type="button" class="demo-btn active" data-screen="login" onclick="goScreen('login')">
+      <svg class="ico"><use href="#i-home"/></svg> 01 · Inicio
+    </button>
+    <button type="button" class="demo-btn" data-screen="panel" onclick="goScreen('panel')">
+      <svg class="ico"><use href="#i-grid"/></svg> 02 · Panel
+    </button>
+    <button type="button" class="demo-btn" data-screen="canasta" onclick="goScreen('canasta')">
+      <svg class="ico"><use href="#i-basket"/></svg> 03 · Canasta
+    </button>
+    <button type="button" class="demo-btn" data-screen="turno" onclick="goScreen('turno')">
+      <svg class="ico"><use href="#i-calendar"/></svg> 04 · Turno
+    </button>
+    <button type="button" class="demo-btn" data-screen="historial" onclick="goScreen('historial')">
+      <svg class="ico"><use href="#i-history"/></svg> 05 · Historial
+    </button>
   </div>
 
   <!-- 01 · INICIO DE SESION -->
@@ -708,29 +916,49 @@
       <div class="login-grid">
         <div class="login-banner">
           <div>
-            <span class="pill-dark">CICLO DE RACIONES ACTIVO</span>
+            <span class="pill-light">
+              <svg class="ico"><use href="#i-shield"/></svg> CICLO DE RACIONES ACTIVO
+            </span>
             <h1>Tu canasta mensual, clara y sin filas.</h1>
-            <p>Consulta tu cupo asignado, arma tu canasta básica, agenda tu retiro y revisa el historial de entregas.</p>
+            <p>Consulta tu cupo asignado, arma tu canasta básica, agenda tu retiro y revisa el historial de entregas en un solo lugar.</p>
           </div>
+
           <div class="basket-art">
-            <div class="basket-box">Arroz · Fríjol · Aceite · Panela</div>
+            <div class="basket-tags">
+              <span class="basket-tag">Arroz</span>
+              <span class="basket-tag">Fríjol</span>
+              <span class="basket-tag">Aceite</span>
+              <span class="basket-tag">Panela</span>
+              <span class="basket-tag">Lenteja</span>
+            </div>
+            <button type="button" class="btn-secondary" onclick="goScreen('canasta')">
+              Ver canasta <svg class="ico"><use href="#i-arrow"/></svg>
+            </button>
           </div>
         </div>
 
         <div class="login-form">
-          <div class="eyebrow">Acceso al portal</div>
+          <div class="eyebrow">
+            <svg class="ico"><use href="#i-shield"/></svg> Acceso al portal
+          </div>
           <h2>Iniciar sesión</h2>
           <p class="sub">Selecciona tu perfil, ingresa tu documento y valida el código de acceso.</p>
 
           <div class="role-tabs">
-            <button type="button" class="role-tab active" onclick="selectRole(this, 'Beneficiario')">Beneficiario</button>
-            <button type="button" class="role-tab" onclick="selectRole(this, 'Punto')">Punto</button>
-            <button type="button" class="role-tab" onclick="selectRole(this, 'Admin')">Admin</button>
+            <button type="button" class="role-tab active" onclick="selectRole(this, 'Beneficiario')">
+              <svg class="ico"><use href="#i-user"/></svg> Beneficiario
+            </button>
+            <button type="button" class="role-tab" onclick="selectRole(this, 'Punto')">
+              <svg class="ico"><use href="#i-pin"/></svg> Punto
+            </button>
+            <button type="button" class="role-tab" onclick="selectRole(this, 'Admin')">
+              <svg class="ico"><use href="#i-shield"/></svg> Admin
+            </button>
           </div>
 
           <label class="field-label" for="docInput">Documento o correo</label>
           <input id="docInput" class="input-box" type="text" placeholder="Ej. 1052345678" value="1052345678" />
-          <div class="hint">Código de demostración: <strong>123456</strong> (o escribe 6 dígitos cualquiera).</div>
+          <div class="hint">Código de demostración: <strong>123456</strong> (completa los 6 dígitos para continuar).</div>
 
           <label class="field-label">Código de verificación (OTP)</label>
           <div class="otp-row" id="otpGroup">
@@ -742,18 +970,20 @@
             <input class="otp-box" maxlength="1" value="6" oninput="handleOtp()" />
           </div>
 
-          <button type="button" id="loginSubmitBtn" class="btn-soft ready" onclick="loginAndEnter()">Ingresar al panel</button>
+          <button type="button" id="loginSubmitBtn" class="btn-soft ready" onclick="loginAndEnter()">
+            Ingresar al panel <svg class="ico"><use href="#i-arrow"/></svg>
+          </button>
         </div>
       </div>
 
       <div class="login-footer">
-        <span>Sistema de raciones comunitarias</span>
+        <span>Sistema de raciones comunitarias · Paleta azul y blanca</span>
         <span>Versión interactiva para sustentación</span>
       </div>
     </div>
   </section>
 
-  <!-- SHELL INTERNO (02 a 05) -->
+  <!-- SHELL INTERNO CONECTADO (02 a 05) -->
   <section id="screen-app" class="screen">
     <aside class="sidebar">
       <div>
@@ -762,23 +992,23 @@
           <span>e-Ration Shop</span>
         </div>
 
-        <div class="side-sec">Navegación</div>
+        <div class="side-sec">Módulos principales</div>
         <button type="button" class="menu-item active" data-nav="panel" onclick="goScreen('panel')">
-          <span>02 · Panel principal</span>
+          <svg class="ico"><use href="#i-grid"/></svg> 02 · Panel principal
         </button>
         <button type="button" class="menu-item" data-nav="canasta" onclick="goScreen('canasta')">
-          <span>03 · Armar canasta</span>
+          <svg class="ico"><use href="#i-basket"/></svg> 03 · Armar canasta
         </button>
         <button type="button" class="menu-item" data-nav="turno" onclick="goScreen('turno')">
-          <span>04 · Agendar turno</span>
+          <svg class="ico"><use href="#i-calendar"/></svg> 04 · Agendar turno
         </button>
         <button type="button" class="menu-item" data-nav="historial" onclick="goScreen('historial')">
-          <span>05 · Historial</span>
+          <svg class="ico"><use href="#i-history"/></svg> 05 · Historial
         </button>
 
-        <div class="side-sec">Sesión</div>
+        <div class="side-sec">Cuenta</div>
         <button type="button" class="menu-item" onclick="goScreen('login')">
-          <span>Cerrar sesión</span>
+          <svg class="ico"><use href="#i-logout"/></svg> Cerrar sesión
         </button>
       </div>
 
@@ -796,22 +1026,30 @@
 
     <div class="content-area">
       <div class="topbar">
-        <span>Ciclo actual: Diciembre 2026</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-weight:600; color:var(--azul-oscuro);">
+          <svg class="ico"><use href="#i-calendar"/></svg> Ciclo actual: Diciembre 2026
+        </span>
         <div class="user-chip">
           <span>Doc: <strong id="topDoc">1052345678</strong></span>
-          <span class="avatar-chip" id="topRole">Beneficiario</span>
+          <span class="avatar-chip" id="topRole">
+            <svg class="ico"><use href="#i-user"/></svg> <span id="topRoleText">Beneficiario</span>
+          </span>
         </div>
       </div>
 
       <!-- 02 · PANEL PRINCIPAL -->
       <div id="view-panel" class="page">
-        <div class="eyebrow">Panel principal</div>
+        <div class="eyebrow">
+          <svg class="ico"><use href="#i-grid"/></svg> Panel principal
+        </div>
         <h1>Bienvenido a e-Ration Shop</h1>
-        <p class="sub">Revisa tu cupo disponible y accede directamente a cada módulo del proceso.</p>
+        <p class="sub">Consulta tu cupo disponible y salta a cualquiera de las secciones conectadas.</p>
 
         <div class="cupo-banner">
           <div>
-            <span class="pill-dark">CUPO DISPONIBLE</span>
+            <span class="pill-light">
+              <svg class="ico"><use href="#i-shield"/></svg> CUPO DISPONIBLE
+            </span>
             <div class="cupo-big"><span id="cupoRestanteNum">18.5</span> <span>kg / 24.0 kg</span></div>
             <div class="bar-track">
               <div class="bar-fill" id="cupoBarFill"></div>
@@ -823,51 +1061,64 @@
 
         <div class="quick-grid">
           <div class="quick-card" onclick="goScreen('canasta')">
-            <div class="eyebrow">03 · Canasta</div>
+            <div class="quick-top">
+              <span class="eyebrow">03 · Canasta</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-basket"/></svg></div>
+            </div>
             <h3>Armar canasta</h3>
             <p>Selecciona granos, aceite, panela y alimentos básicos dentro de tu cupo.</p>
           </div>
+
           <div class="quick-card" onclick="goScreen('turno')">
-            <div class="eyebrow">04 · Turno</div>
+            <div class="quick-top">
+              <span class="eyebrow">04 · Turno</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-calendar"/></svg></div>
+            </div>
             <h3>Agendar retiro</h3>
-            <p>Elige sede, fecha y hora para reclamar tu ración sin filas.</p>
+            <p>Elige sede, fecha y franja horaria para reclamar tu ración sin filas.</p>
           </div>
+
           <div class="quick-card" onclick="goScreen('historial')">
-            <div class="eyebrow">05 · Historial</div>
+            <div class="quick-top">
+              <span class="eyebrow">05 · Historial</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-history"/></svg></div>
+            </div>
             <h3>Ver entregas</h3>
-            <p>Consulta el registro de entregas realizadas y comprobantes del ciclo.</p>
+            <p>Consulta el registro de entregas realizadas y turnos agendados.</p>
           </div>
         </div>
       </div>
 
       <!-- 03 · CANASTA -->
       <div id="view-canasta" class="page" style="display: none;">
-        <div class="eyebrow">Selección de productos</div>
+        <div class="eyebrow">
+          <svg class="ico"><use href="#i-basket"/></svg> Selección de productos
+        </div>
         <h1>Armar canasta básica</h1>
-        <p class="sub">Ajusta las unidades de cada producto sin exceder tu cupo disponible.</p>
+        <p class="sub">Ajusta las cantidades de cada producto sin exceder tu cupo disponible.</p>
 
         <div class="basket-layout">
           <div class="card-box" id="productsList"></div>
 
           <div class="card-box">
             <div class="eyebrow">Resumen de canasta</div>
-            <h3 style="margin: 6px 0 12px;">Peso seleccionado</h3>
-            <p style="margin: 4px 0;"><strong>Total canasta:</strong> <span id="basketKg">0.0</span> kg</p>
-            <p style="margin: 4px 0;"><strong>Cupo máximo ciclo:</strong> 24.0 kg</p>
-            <p style="margin: 4px 0;"><strong>Cupo restante tras envío:</strong> <span id="remainingAfterKg">18.5</span> kg</p>
+            <h3 style="margin: 6px 0 12px; color: var(--azul-oscuro);">Peso seleccionado</h3>
+            <p style="margin: 5px 0;"><strong>Total canasta:</strong> <span id="basketKg">0.0</span> kg</p>
+            <p style="margin: 5px 0;"><strong>Cupo máximo ciclo:</strong> 24.0 kg</p>
+            <p style="margin: 5px 0;"><strong>Cupo restante tras envío:</strong> <span id="remainingAfterKg">18.5</span> kg</p>
 
             <div class="alert-warn" id="overQuotaAlert">
               Superaste el cupo disponible. Reduce cantidades para continuar.
             </div>
             <div class="alert-ok" id="basketSavedAlert">
-              Canasta guardada. Ya puedes agendar tu turno de retiro.
+              <svg class="ico"><use href="#i-check"/></svg> Canasta guardada y registrada en el historial.
             </div>
 
             <button type="button" class="btn-primary" style="margin-top: 12px;" onclick="saveBasket()">
-              Confirmar canasta
+              <svg class="ico"><use href="#i-check"/></svg> Confirmar canasta
             </button>
             <button type="button" class="btn-secondary" style="width: 100%; margin-top: 8px;" onclick="goScreen('turno')">
-              Ir a agendar turno
+              <svg class="ico"><use href="#i-calendar"/></svg> Ir a agendar turno
             </button>
           </div>
         </div>
@@ -875,69 +1126,94 @@
 
       <!-- 04 · AGENDA DE TURNO -->
       <div id="view-turno" class="page" style="display: none;">
-        <div class="eyebrow">Programación de retiro</div>
+        <div class="eyebrow">
+          <svg class="ico"><use href="#i-calendar"/></svg> Programación de retiro
+        </div>
         <h1>Agendar turno de entrega</h1>
-        <p class="sub">Selecciona el punto de distribución y la franja horaria de tu preferencia.</p>
+        <p class="sub">Selecciona el punto de distribución, la fecha y la franja horaria.</p>
 
         <div class="card-box" style="max-width: 680px;">
-          <label class="field-label" for="sedeSelect">Punto de distribución</label>
+          <label class="field-label" for="sedeSelect">
+            <svg class="ico"><use href="#i-pin"/></svg> Punto de distribución
+          </label>
           <select id="sedeSelect" class="input-box" onchange="updateSedeLabel()">
             <option value="Centro Norte">Centro Norte — Cra. 11 # 18-40</option>
             <option value="Plaza Central">Plaza Central — Calle 20 # 9-15</option>
             <option value="Sur Oriental">Sur Oriental — Av. Colón # 4-22</option>
           </select>
 
-          <label class="field-label" for="fechaTurno">Fecha de retiro</label>
+          <label class="field-label" for="fechaTurno">
+            <svg class="ico"><use href="#i-calendar"/></svg> Fecha de retiro
+          </label>
           <input id="fechaTurno" type="date" class="input-box" value="2026-12-12" />
 
-          <label class="field-label">Franja horaria disponible</label>
+          <label class="field-label">
+            <svg class="ico"><use href="#i-clock"/></svg> Franja horaria disponible
+          </label>
           <div class="slot-grid" id="slotGrid">
-            <button type="button" class="slot-btn active" onclick="selectSlot(this, '08:00 AM - 09:30 AM')">08:00 - 09:30</button>
-            <button type="button" class="slot-btn" onclick="selectSlot(this, '09:30 AM - 11:00 AM')">09:30 - 11:00</button>
-            <button type="button" class="slot-btn" onclick="selectSlot(this, '02:00 PM - 03:30 PM')">14:00 - 15:30</button>
+            <button type="button" class="slot-btn active" onclick="selectSlot(this, '08:00 AM - 09:30 AM')">
+              <svg class="ico"><use href="#i-clock"/></svg> 08:00 - 09:30
+            </button>
+            <button type="button" class="slot-btn" onclick="selectSlot(this, '09:30 AM - 11:00 AM')">
+              <svg class="ico"><use href="#i-clock"/></svg> 09:30 - 11:00
+            </button>
+            <button type="button" class="slot-btn" onclick="selectSlot(this, '02:00 PM - 03:30 PM')">
+              <svg class="ico"><use href="#i-clock"/></svg> 14:00 - 15:30
+            </button>
           </div>
 
           <div class="alert-ok" id="turnoConfirmAlert">
-            Turno agendado correctamente y registrado en tu historial.
+            <svg class="ico"><use href="#i-check"/></svg> Turno agendado correctamente y añadido al historial.
           </div>
 
-          <button type="button" class="btn-primary" onclick="confirmTurno()">Confirmar turno</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" style="flex:1; min-width:200px;" onclick="confirmTurno()">
+              <svg class="ico"><use href="#i-check"/></svg> Confirmar turno
+            </button>
+            <button type="button" class="btn-secondary" onclick="goScreen('historial')">
+              <svg class="ico"><use href="#i-history"/></svg> Ver historial
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- 05 · HISTORIAL -->
       <div id="view-historial" class="page" style="display: none;">
-        <div class="eyebrow">Trazabilidad y comprobantes</div>
+        <div class="eyebrow">
+          <svg class="ico"><use href="#i-history"/></svg> Trazabilidad y comprobantes
+        </div>
         <h1>Historial de entregas y turnos</h1>
         <p class="sub">Consulta los movimientos registrados para tu núcleo beneficiario.</p>
 
-        <table>
-          <thead>
-            <tr>
-              <th>Código</th>
-              <th>Fecha</th>
-              <th>Punto</th>
-              <th>Detalle</th>
-              <th>Estado</th>
-            </tr>
-          </thead>
-          <tbody id="historyBody">
-            <tr>
-              <td>#ER-104</td>
-              <td>2026-11-10</td>
-              <td>Centro Norte</td>
-              <td>Canasta básica (5.5 kg)</td>
-              <td><span class="badge-ok">Entregado</span></td>
-            </tr>
-            <tr>
-              <td>#ER-098</td>
-              <td>2026-10-12</td>
-              <td>Centro Norte</td>
-              <td>Canasta básica (6.0 kg)</td>
-              <td><span class="badge-ok">Entregado</span></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Fecha</th>
+                <th>Punto</th>
+                <th>Detalle</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr>
+                <td><strong>#ER-104</strong></td>
+                <td>2026-11-10</td>
+                <td>Centro Norte</td>
+                <td>Canasta básica (5.5 kg)</td>
+                <td><span class="badge-ok"><svg class="ico"><use href="#i-check"/></svg> Entregado</span></td>
+              </tr>
+              <tr>
+                <td><strong>#ER-098</strong></td>
+                <td>2026-10-12</td>
+                <td>Centro Norte</td>
+                <td>Canasta básica (6.0 kg)</td>
+                <td><span class="badge-ok"><svg class="ico"><use href="#i-check"/></svg> Entregado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -949,11 +1225,11 @@
     let franjaSeleccionada = "08:00 AM - 09:30 AM";
 
     const productos = [
-      { id: "arroz", nombre: "Arroz blanco (bolsa)", peso: 2.0, qty: 1 },
-      { id: "frijol", nombre: "Fríjol cargamanto (bolsa)", peso: 1.5, qty: 1 },
-      { id: "aceite", nombre: "Aceite vegetal (botella)", peso: 1.0, qty: 1 },
-      { id: "panela", nombre: "Panela en bloque", peso: 1.0, qty: 0 },
-      { id: "lenteja", nombre: "Lenteja seleccionada", peso: 1.0, qty: 0 }
+      { code: "AR", nombre: "Arroz blanco (bolsa)", peso: 2.0, qty: 1 },
+      { code: "FR", nombre: "Fríjol cargamanto (bolsa)", peso: 1.5, qty: 1 },
+      { code: "AC", nombre: "Aceite vegetal (botella)", peso: 1.0, qty: 1 },
+      { code: "PN", nombre: "Panela en bloque", peso: 1.0, qty: 0 },
+      { code: "LN", nombre: "Lenteja seleccionada", peso: 1.0, qty: 0 }
     ];
 
     function selectRole(btn, role) {
@@ -972,7 +1248,7 @@
     function loginAndEnter() {
       const docVal = document.getElementById("docInput").value.trim() || "1052345678";
       document.getElementById("topDoc").textContent = docVal;
-      document.getElementById("topRole").textContent = rolActual;
+      document.getElementById("topRoleText").textContent = rolActual;
       goScreen("panel");
     }
 
@@ -1025,13 +1301,16 @@
         const row = document.createElement("div");
         row.className = "item-row";
         row.innerHTML = `
-          <div>
-            <strong>${p.nombre}</strong>
-            <div style="font-size:12px; color:var(--gris);">${p.peso.toFixed(1)} kg por unidad</div>
+          <div class="item-left">
+            <div class="item-badge">${p.code}</div>
+            <div>
+              <strong>${p.nombre}</strong>
+              <div style="font-size:12px; color:var(--gris);">${p.peso.toFixed(1)} kg por unidad</div>
+            </div>
           </div>
           <div class="qty-controls">
             <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
-            <span style="min-width:20px; text-align:center; font-weight:700;">${p.qty}</span>
+            <span style="min-width:22px; text-align:center; font-weight:700;">${p.qty}</span>
             <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
           </div>
         `;
@@ -1082,7 +1361,7 @@
       const code = "#ER-" + Math.floor(110 + Math.random() * 890);
       const sede = document.getElementById("sedeSelect").value;
       tr.innerHTML = `
-        <td>${code}</td>
+        <td><strong>${code}</strong></td>
         <td>2026-12-08</td>
         <td>${sede}</td>
         <td>Canasta reservada (${totalKg.toFixed(1)} kg)</td>
@@ -1112,7 +1391,7 @@
       const tr = document.createElement("tr");
       const code = "#ER-" + Math.floor(110 + Math.random() * 890);
       tr.innerHTML = `
-        <td>${code}</td>
+        <td><strong>${code}</strong></td>
         <td>${fecha}</td>
         <td>${sede}</td>
         <td>Turno asignado (${franjaSeleccionada})</td>
