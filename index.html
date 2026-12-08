@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Ration Shop — Prototipo fiel a Figma</title>
+  <title>e-Ration Shop — Prototipo</title>
   <style>
     :root {
       --bosque: #0f3528;
@@ -18,127 +18,603 @@
       --amarena: #9e472a;
       --amarena-bg: #f9ebe6;
     }
-    * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
-    body { margin: 0; background: var(--crema); color: var(--texto); }
 
-    /* Barra superior para cambiar de pantalla como prototipo */
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--crema);
+      color: var(--texto);
+    }
+
     .demo-bar {
-      background: #13221c; color: #dce7e1; padding: 8px 16px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px;
+      background: #13221c;
+      color: #dce7e1;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
     }
+
     .demo-btn {
-      background: #233a31; color: #fff; border: 1px solid #355447;
-      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
+      background: #233a31;
+      color: #fff;
+      border: 1px solid #355447;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
     }
-    .demo-btn.active { background: var(--menta); color: var(--bosque); font-weight: 700; }
 
-    .screen { display: none; min-height: calc(100vh - 38px); }
-    .screen.active { display: flex; }
+    .demo-btn.active {
+      background: var(--menta);
+      color: var(--bosque);
+      font-weight: 700;
+    }
 
-    /* ---------- 01 · INICIO DE SESION ---------- */
-    .login-wrap { width: 100%; background: #faf8f3; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 48px; }
-    .login-header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; }
-    .logo-box { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .screen {
+      display: none;
+      min-height: calc(100vh - 42px);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .login-wrap {
+      width: 100%;
+      background: #faf8f3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 48px;
+    }
+
+    .login-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
     .logo-icon {
-      width: 32px; height: 32px; border-radius: 8px; background: var(--bosque); color: var(--menta);
-      display: grid; place-items: center; font-weight: 700;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bosque);
+      color: var(--menta);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
     }
-    .login-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; max-width: 1120px; margin: 18px auto; width: 100%; }
+
+    .login-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 56px;
+      align-items: center;
+      max-width: 1120px;
+      margin: 18px auto;
+      width: 100%;
+    }
+
     .login-banner {
-      background: var(--bosque); color: #fff; border-radius: 24px; padding: 36px;
-      min-height: 490px; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--bosque);
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
+
     .pill-dark {
-      display: inline-block; background: #1d4d3c; color: var(--menta);
-      padding: 6px 12px; border-radius: 999px; font-size: 11px; letter-spacing: .5px; font-weight: 700;
+      display: inline-block;
+      background: #1d4d3c;
+      color: var(--menta);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      font-weight: 700;
     }
-    .login-banner h1 { font-size: 46px; line-height: 1.05; margin: 14px 0; }
-    .login-banner p { color: #cfe0d8; font-size: 14px; max-width: 340px; }
+
+    .login-banner h1 {
+      font-size: 42px;
+      line-height: 1.08;
+      margin: 14px 0;
+    }
+
+    .login-banner p {
+      color: #cfe0d8;
+      font-size: 14px;
+      max-width: 340px;
+    }
+
     .basket-art {
-      background: radial-gradient(circle at center, #a9cf93 0 95px, transparent 96px);
-      border-radius: 18px; padding: 22px; text-align: center;
+      background: radial-gradient(circle at center, #a9cf93 0 90px, transparent 91px);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
     }
+
     .basket-box {
-      display: inline-flex; gap: 10px; align-items: flex-end; background: #c57b3c;
-      padding: 16px 24px; border-radius: 10px 10px 24px 24px; color: #fff; font-weight: 700;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      background: #c57b3c;
+      padding: 14px 22px;
+      border-radius: 10px 10px 24px 24px;
+      color: #fff;
+      font-weight: 700;
     }
-    .login-form { max-width: 440px; width: 100%; }
-    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--bosque-2); text-transform: uppercase; }
-    .login-form h2 { font-size: 36px; margin: 6px 0; }
-    .sub { color: var(--gris); font-size: 14px; margin-bottom: 18px; }
+
+    .login-form {
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--bosque-2);
+      text-transform: uppercase;
+    }
+
+    .login-form h2 {
+      font-size: 34px;
+      margin: 6px 0;
+    }
+
+    .sub {
+      color: var(--gris);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
     .role-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); background: #edf1ec;
-      padding: 4px; border-radius: 10px; margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #edf1ec;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
     }
+
     .role-tab {
-      border: none; background: transparent; padding: 8px; border-radius: 8px;
-      cursor: pointer; font-weight: 600; font-size: 13px; color: var(--gris);
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--gris);
     }
-    .role-tab.active { background: #fff; color: var(--texto); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-    .field-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+
+    .role-tab.active {
+      background: #fff;
+      color: var(--texto);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
     .input-box {
-      width: 100%; padding: 11px 14px; border: 1px solid #d5dcd6; border-radius: 10px;
-      background: #fff; font-size: 14px; margin-bottom: 6px;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d5dcd6;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      margin-bottom: 6px;
     }
-    .hint { font-size: 12px; color: var(--gris); margin-bottom: 14px; }
+
+    .hint {
+      font-size: 12px;
+      color: var(--gris);
+      margin-bottom: 14px;
+    }
+
     .btn-primary {
-      width: 100%; background: var(--bosque-2); color: #fff; border: none;
-      padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
+      width: 100%;
+      background: var(--bosque-2);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
     }
-    .btn-primary:hover { background: var(--bosque); }
-    .otp-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 0 14px; }
-    .otp-box {
-      height: 44px; text-align: center; font-size: 16px; font-weight: 700;
-      border: 1px solid #d5dcd6; border-radius: 10px; background: #fff;
-    }
-    .btn-soft {
-      width: 100%; background: #e5ebe7; color: #7c8b84; border: none;
-      padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .btn-soft.ready { background: var(--bosque); color: #fff; }
-    .login-footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--gris); }
 
-    /* ---------- LAYOUT INTERNO (02 a 05) ---------- */
+    .btn-primary:hover {
+      background: var(--bosque);
+    }
+
+    .login-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--gris);
+    }
+
     .sidebar {
-      width: 235px; background: var(--bosque); color: #fff; padding: 20px 14px;
-      display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0;
+      width: 235px;
+      background: var(--bosque);
+      color: #fff;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
     }
-    .side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px; font-weight: 700; font-size: 17px; }
-    .side-brand .logo-icon { background: var(--menta); color: var(--bosque); }
-    .side-sec { font-size: 10px; letter-spacing: 1px; color: #8fb0a2; padding: 0 10px 8px; font-weight: 700; }
+
+    .side-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 20px;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .side-brand .logo-icon {
+      background: var(--menta);
+      color: var(--bosque);
+    }
+
+    .side-sec {
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #8fb0a2;
+      padding: 0 10px 8px;
+      font-weight: 700;
+    }
+
     .menu-item {
-      width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-      border: none; border-radius: 10px; background: transparent; color: #d6e5de;
-      font-size: 13px; text-align: left; cursor: pointer; margin-bottom: 4px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #d6e5de;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      margin-bottom: 4px;
     }
-    .menu-item.active { background: var(--menta); color: var(--bosque); font-weight: 700; }
-    .side-card { background: #174535; border-radius: 12px; padding: 12px; font-size: 12px; margin-bottom: 10px; }
-    .side-card small { color: #9ec0b1; display: block; font-size: 10px; margin-bottom: 3px; }
 
-    .content-area { flex: 1; display: flex; flex-direction: column; }
+    .menu-item.active {
+      background: var(--menta);
+      color: var(--bosque);
+      font-weight: 700;
+    }
+
+    .side-card {
+      background: #174535;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .side-card small {
+      color: #9ec0b1;
+      display: block;
+      font-size: 10px;
+      margin-bottom: 3px;
+    }
+
+    .content-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
     .topbar {
-      background: #faf9f5; border-bottom: 1px solid var(--borde); padding: 12px 28px;
-      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+      background: #faf9f5;
+      border-bottom: 1px solid var(--borde);
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
     }
-    .user-chip { display: flex; align-items: center; gap: 14px; color: var(--gris); }
-    .avatar-chip { background: var(--menta-suave); color: var(--bosque); padding: 5px 12px; border-radius: 999px; font-weight: 600; }
-    .page { padding: 24px 28px; max-width: 1120px; width: 100%; }
-    .page h1 { font-size: 32px; margin: 4px 0 6px; }
 
-    /* 02 · Panel principal */
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--gris);
+    }
+
+    .avatar-chip {
+      background: var(--menta-suave);
+      color: var(--bosque);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .page {
+      padding: 24px 28px;
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    .page h1 {
+      font-size: 32px;
+      margin: 4px 0 6px;
+    }
+
     .cupo-banner {
-      background: var(--bosque); color: #fff; border-radius: 20px; padding: 28px 32px;
-      display: flex; justify-content: space-between; align-items: center; margin: 18px 0 22px;
+      background: var(--bosque);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 22px;
+      gap: 20px;
     }
-    .cupo-big { font-size: 52px; font-weight: 700; margin: 8px 0; }
-    .cupo-big span { font-size: 22px; color: var(--menta); font-weight: 600; }
-    .bar-track { height: 6px; width: 320px; max-width: 100%; background: #265947; border-radius: 99px; overflow: hidden; margin: 10px 0; }
-    .bar-fill { height: 100%; width: 100%; background: var(--menta); }
+
+    .cupo-big {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    .cupo-big span {
+      font-size: 20px;
+      color: var(--menta);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      height: 6px;
+      width: 320px;
+      max-width: 100%;
+      background: #265947;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 75%;
+      background: var(--menta);
+    }
+
     .grain-ring {
-      width: 150px; height: 150px; border-radius: 50%; border: 1px solid rgba(207,233,184,.25);
-      display: grid; place-items: center; background: radial-gradient(circle, rgba(207,233,184,.16), transparent 70%);
-      font-size: 36px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(207, 233, 184, 0.35);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(207, 233, 184, 0.18), transparent 70%);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--menta);
+      flex-shrink: 0;
     }
-    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
     .quick-card {
-      background: #fff; border: 1px solid var(--borde); border
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .quick-card h3 {
+      margin: 6px 0;
+      font-size: 18px;
+    }
+
+    .quick-card p {
+      margin: 0;
+      color: var(--gris);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .login-grid,
+      .quick-grid,
+      .cupo-banner {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <strong>e-Ration Shop</strong>
+    <button class="demo-btn active" onclick="showScreen('login', this)">01 · Inicio de sesión</button>
+    <button class="demo-btn" onclick="showScreen('panel', this)">02 · Panel principal</button>
+  </div>
+
+  <section id="screen-login" class="screen active">
+    <div class="login-wrap">
+      <div class="login-header">
+        <div class="logo-box">
+          <div class="logo-icon">eR</div>
+          <span>e-Ration Shop</span>
+        </div>
+        <span>Prototipo académico · UNAD</span>
+      </div>
+
+      <div class="login-grid">
+        <div class="login-banner">
+          <div>
+            <span class="pill-dark">CICLO DE RACIONES ACTIVO</span>
+            <h1>Tu canasta mensual, clara y sin filas.</h1>
+            <p>Consulta tu cupo asignado, revisa los productos disponibles y organiza tu entrega.</p>
+          </div>
+          <div class="basket-art">
+            <div class="basket-box">Arroz · Fríjol · Aceite · Panela</div>
+          </div>
+        </div>
+
+        <div class="login-form">
+          <div class="eyebrow">Acceso al portal</div>
+          <h2>Iniciar sesión</h2>
+          <p class="sub">Selecciona tu rol para revisar el prototipo.</p>
+
+          <div class="role-tabs">
+            <button type="button" class="role-tab active" onclick="selectRole(this)">Beneficiario</button>
+            <button type="button" class="role-tab" onclick="selectRole(this)">Punto</button>
+            <button type="button" class="role-tab" onclick="selectRole(this)">Admin</button>
+          </div>
+
+          <label class="field-label" for="docInput">Documento o correo</label>
+          <input id="docInput" class="input-box" type="text" placeholder="Ej. 1052345678" />
+          <div class="hint">Ingresa cualquier dato de prueba para entrar al panel.</div>
+
+          <button type="button" class="btn-primary" onclick="goToPanel()">Continuar</button>
+        </div>
+      </div>
+
+      <div class="login-footer">
+        <span>Sistema de raciones comunitarias</span>
+        <span>Versión de demostración</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-panel" class="screen">
+    <aside class="sidebar">
+      <div>
+        <div class="side-brand">
+          <div class="logo-icon">eR</div>
+          <span>e-Ration Shop</span>
+        </div>
+        <div class="side-sec">Menú</div>
+        <button type="button" class="menu-item active">Panel principal</button>
+        <button type="button" class="menu-item" onclick="goToLogin()">Cerrar sesión</button>
+      </div>
+      <div>
+        <div class="side-card">
+          <small>Estado del cupo</small>
+          <strong>Activo · Ciclo actual</strong>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content-area">
+      <div class="topbar">
+        <span>Resumen de ración</span>
+        <div class="user-chip">
+          <span>Punto: Centro Norte</span>
+          <span class="avatar-chip" id="userBadge">Beneficiario</span>
+        </div>
+      </div>
+
+      <div class="page">
+        <div class="eyebrow">Panel principal</div>
+        <h1>Bienvenido a e-Ration Shop</h1>
+        <p class="sub">Revisa tu cupo disponible y las acciones principales del ciclo.</p>
+
+        <div class="cupo-banner">
+          <div>
+            <span class="pill-dark">CUPO DISPONIBLE</span>
+            <div class="cupo-big">18.5 <span>kg / 24 kg</span></div>
+            <div class="bar-track">
+              <div class="bar-fill"></div>
+            </div>
+            <small>75 % restante para reclamar este mes</small>
+          </div>
+          <div class="grain-ring">75%</div>
+        </div>
+
+        <div class="quick-grid">
+          <div class="quick-card">
+            <div class="eyebrow">01 · Canasta</div>
+            <h3>Productos básicos</h3>
+            <p>Granos, aceite, panela y alimentos secos asignados al núcleo familiar.</p>
+          </div>
+          <div class="quick-card">
+            <div class="eyebrow">02 · Turno</div>
+            <h3>Agenda de entrega</h3>
+            <p>Consulta el horario asignado en el punto de distribución autorizado.</p>
+          </div>
+          <div class="quick-card">
+            <div class="eyebrow">03 · Historial</div>
+            <h3>Entregas anteriores</h3>
+            <p>Verifica los comprobantes y fechas de retiro de meses previos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function showScreen(name, btn) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById("screen-" + name);
+      if (target) target.classList.add("active");
+
+      if (btn) {
+        document.querySelectorAll(".demo-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+    }
+
+    function selectRole(tab) {
+      document.querySelectorAll(".role-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      const badge = document.getElementById("userBadge");
+      if (badge) badge.textContent = tab.textContent.trim();
+    }
+
+    function goToPanel() {
+      const panelBtn = document.querySelectorAll(".demo-btn")[1];
+      showScreen("panel", panelBtn);
+    }
+
+    function goToLogin() {
+      const loginBtn = document.querySelectorAll(".demo-btn")[0];
+      showScreen("login", loginBtn);
+    }
+  </script>
+</body>
+</html>
