@@ -681,9 +681,10 @@
       margin: 6px 0 4px;
     }
 
-    .cart-layout {
+    .cart-layout,
+    .admin-reload-grid {
       display: grid;
-      grid-template-columns: 1.6fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 20px;
       margin-top: 16px;
     }
@@ -805,29 +806,32 @@
       border-color: var(--azul-principal);
     }
 
-    .slot-grid {
+    .slot-grid,
+    .date-preset-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin: 10px 0 18px;
+      margin: 8px 0 14px;
     }
 
-    .slot-btn {
-      padding: 10px;
+    .slot-btn,
+    .preset-btn {
+      padding: 9px 10px;
       border-radius: 10px;
       border: 1px solid var(--borde);
       background: var(--azul-hielo);
       color: var(--azul-oscuro);
       cursor: pointer;
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
 
-    .slot-btn.active {
+    .slot-btn.active,
+    .preset-btn:hover {
       background: var(--azul-principal);
       color: #ffffff;
       border-color: var(--azul-principal);
@@ -897,14 +901,25 @@
       background: var(--azul-hielo);
     }
 
+    .toolbar-inline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
     @media (max-width: 920px) {
       .auth-grid,
       .quick-grid,
       .kpi-grid,
       .cupo-banner,
       .cart-layout,
+      .admin-reload-grid,
       .mode-grid,
       .slot-grid,
+      .date-preset-row,
       .hero-visual {
         grid-template-columns: 1fr;
         flex-direction: column;
@@ -1644,7 +1659,7 @@
       <div id="view-admin-panel" class="page" style="display: none;">
         <div class="eyebrow"><svg class="ico"><use href="#i-wallet"/></svg> Supervisión general</div>
         <h1>Panel de administración</h1>
-        <p class="sub">Consulta estadísticas de consumo por tienda y administra saldos y bloqueos de tarjetas.</p>
+        <p class="sub">Consulta estadísticas de consumo por tienda y administra recargas, saldos y bloqueos de tarjetas.</p>
 
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -1679,8 +1694,8 @@
               <span class="eyebrow">Tarjetas</span>
               <div class="quick-ico"><svg class="ico-lg"><use href="#i-wallet"/></svg></div>
             </div>
-            <h3>Saldos y bloqueo de tarjetas</h3>
-            <p>Consulta el saldo de cada usuario propietario de tarjeta y bloquea o habilita tarjetas.</p>
+            <h3>Recargas, saldos y bloqueo</h3>
+            <p>Recarga múltiples tarjetas con fecha, revisa saldos y bloquea o habilita tarjetas.</p>
           </div>
         </div>
       </div>
@@ -1707,22 +1722,81 @@
 
       <div id="view-admin-tarjetas" class="page" style="display: none;">
         <div class="eyebrow"><svg class="ico"><use href="#i-wallet"/></svg> Control de tarjetas</div>
-        <h1>Saldo de usuarios y bloqueo de tarjetas</h1>
-        <p class="sub">Revisa el saldo disponible de cada propietario de tarjeta y realiza bloqueos o desbloqueos.</p>
+        <h1>Recarga múltiple, saldos y bloqueo de tarjetas</h1>
+        <p class="sub">Selecciona uno o varios usuarios, define fecha y monto de recarga, o bloquea/desbloquea tarjetas.</p>
+
+        <div class="admin-reload-grid">
+          <div class="card-box">
+            <div class="toolbar-inline">
+              <div>
+                <div class="eyebrow">Selección múltiple</div>
+                <h3 style="margin: 4px 0 0; color: var(--azul-oscuro);">Usuarios a recargar (<span id="selectedUsersCount">0</span>)</h3>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-mini" onclick="selectAllCards(true)">Seleccionar todos</button>
+                <button type="button" class="btn-mini" onclick="selectAllCards(false)">Limpiar</button>
+              </div>
+            </div>
+            <div id="multiUserCheckList"></div>
+          </div>
+
+          <div class="card-box">
+            <div class="eyebrow">Programación de recarga</div>
+            <h3 style="margin: 4px 0 12px; color: var(--azul-oscuro);">Parámetros de recarga</h3>
+
+            <label class="field-label" for="reloadAmountInput">Monto a recargar por tarjeta (COP)</label>
+            <input id="reloadAmountInput" class="input-box" type="number" min="1000" step="5000" placeholder="Ej. 30000" oninput="clearReloadAlerts()" />
+
+            <label class="field-label" for="reloadDateInput">Fecha de recarga</label>
+            <input id="reloadDateInput" class="input-box" type="date" value="2026-12-08" oninput="clearReloadAlerts()" />
+
+            <div class="date-preset-row">
+              <button type="button" class="preset-btn" onclick="setReloadDatePreset('hoy')">Hoy (08/12)</button>
+              <button type="button" class="preset-btn" onclick="setReloadDatePreset('fin_mes')">Fin de mes (31/12)</button>
+              <button type="button" class="preset-btn" onclick="setReloadDatePreset('prox_ciclo')">Próx. ciclo (01/01)</button>
+            </div>
+
+            <label class="field-label" for="reloadConceptSelect">Concepto o tipo de recarga</label>
+            <select id="reloadConceptSelect" class="input-box">
+              <option value="Recarga mensual">Recarga mensual</option>
+              <option value="Bono extraordinario">Bono extraordinario</option>
+              <option value="Ajuste de cupo">Ajuste de cupo</option>
+            </select>
+
+            <label class="field-label" for="reloadNoteInput">Observación (opcional)</label>
+            <input id="reloadNoteInput" class="input-box" type="text" placeholder="Ej. Dispersión ciclo diciembre" />
+
+            <div class="alert-warn" id="reloadErrorAlert">
+              <svg class="ico"><use href="#i-alert"/></svg>
+              <span id="reloadErrorText">Selecciona al menos un usuario y un monto válido.</span>
+            </div>
+
+            <div class="alert-ok" id="reloadSuccessAlert">
+              <svg class="ico"><use href="#i-check"/></svg>
+              <span id="reloadSuccessText">Recarga aplicada correctamente.</span>
+            </div>
+
+            <button type="button" class="btn-primary" onclick="applyBulkReload()">
+              <svg class="ico"><use href="#i-check"/></svg> Aplicar recarga a seleccionados
+            </button>
+          </div>
+        </div>
 
         <div class="alert-ok" id="cardActionAlert">
           <svg class="ico"><use href="#i-check"/></svg>
           <span id="cardActionText">Estado de la tarjeta actualizado.</span>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="margin-top: 18px;">
           <table>
             <thead>
               <tr>
+                <th>Seleccionar</th>
                 <th>Titular / Usuario</th>
                 <th>Documento</th>
                 <th>N.º Tarjeta</th>
                 <th>Saldo disponible</th>
+                <th>Última recarga</th>
                 <th>Estado</th>
                 <th>Acción</th>
               </tr>
@@ -1764,10 +1838,10 @@
     ];
 
     const tarjetasUsuarios = [
-      { titular: "Carlos Mendoza", doc: "1052345678", tarjeta: "**** 4821", saldo: 92000, bloqueada: false },
-      { titular: "Lucía Ramírez", doc: "1098451230", tarjeta: "**** 7390", saldo: 120000, bloqueada: false },
-      { titular: "Andrés Ospina", doc: "1023498761", tarjeta: "**** 1504", saldo: 34500, bloqueada: true },
-      { titular: "Sofía Herrera", doc: "1076543219", tarjeta: "**** 9012", saldo: 78000, bloqueada: false }
+      { titular: "Carlos Mendoza", doc: "1052345678", tarjeta: "**** 4821", saldo: 92000, ultimaRecarga: "2026-12-01", bloqueada: false, selected: true },
+      { titular: "Lucía Ramírez", doc: "1098451230", tarjeta: "**** 7390", saldo: 120000, ultimaRecarga: "2026-12-01", bloqueada: false, selected: true },
+      { titular: "Andrés Ospina", doc: "1023498761", tarjeta: "**** 1504", saldo: 34500, ultimaRecarga: "2026-11-01", bloqueada: true, selected: false },
+      { titular: "Sofía Herrera", doc: "1076543219", tarjeta: "**** 9012", saldo: 78000, ultimaRecarga: "2026-12-01", bloqueada: false, selected: false }
     ];
 
     function formatCOP(valor) {
@@ -1878,7 +1952,7 @@
         items = [
           { id: "admin-panel", icon: "i-grid", label: "Panel de admin" },
           { id: "admin-consumo", icon: "i-pin", label: "Consumo por tienda" },
-          { id: "admin-tarjetas", icon: "i-wallet", label: "Saldos y tarjetas" }
+          { id: "admin-tarjetas", icon: "i-wallet", label: "Recargas y tarjetas" }
         ];
       } else {
         items = [
@@ -1939,7 +2013,7 @@
         if (target === "punto-pqrs") renderPqrsInbox();
         if (target === "admin-panel") renderAdminSummary();
         if (target === "admin-consumo") renderStoreConsumption();
-        if (target === "admin-tarjetas") renderCardsTable();
+        if (target === "admin-tarjetas") renderCardsManagement();
       }
     }
 
@@ -2260,16 +2334,150 @@
         .join("");
     }
 
+    function renderCardsManagement() {
+      renderMultiUserCheckList();
+      renderCardsTable();
+      updateSelectedCount();
+    }
+
+    function renderMultiUserCheckList() {
+      const listEl = document.getElementById("multiUserCheckList");
+      listEl.innerHTML = tarjetasUsuarios
+        .map(
+          (c, idx) => `
+          <label style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--borde); gap:10px; cursor:pointer; font-size:13px;">
+            <span style="display:flex; align-items:center; gap:10px;">
+              <input type="checkbox" ${c.selected ? "checked" : ""} onchange="toggleUserSelection(${idx}, this.checked)" />
+              <span><strong>${c.titular}</strong> · ${c.tarjeta} (Doc: ${c.doc})</span>
+            </span>
+            <span style="font-weight:700; color:var(--azul-principal);">${formatCOP(c.saldo)}</span>
+          </label>
+        `
+        )
+        .join("");
+    }
+
+    function toggleUserSelection(idx, checked) {
+      tarjetasUsuarios[idx].selected = checked;
+      clearReloadAlerts();
+      updateSelectedCount();
+      renderCardsTable();
+    }
+
+    function selectAllCards(state) {
+      tarjetasUsuarios.forEach((c) => {
+        c.selected = state;
+      });
+      clearReloadAlerts();
+      renderCardsManagement();
+    }
+
+    function updateSelectedCount() {
+      const count = tarjetasUsuarios.filter((c) => c.selected).length;
+      document.getElementById("selectedUsersCount").textContent = count;
+    }
+
+    function setReloadDatePreset(preset) {
+      const dateInput = document.getElementById("reloadDateInput");
+      if (preset === "hoy") dateInput.value = "2026-12-08";
+      if (preset === "fin_mes") dateInput.value = "2026-12-31";
+      if (preset === "prox_ciclo") dateInput.value = "2027-01-01";
+      clearReloadAlerts();
+    }
+
+    function clearReloadAlerts() {
+      document.getElementById("reloadErrorAlert").style.display = "none";
+      document.getElementById("reloadSuccessAlert").style.display = "none";
+      document.getElementById("reloadAmountInput").classList.remove("error-field");
+      document.getElementById("reloadDateInput").classList.remove("error-field");
+    }
+
+    function applyBulkReload() {
+      const selectedCards = tarjetasUsuarios.filter((c) => c.selected);
+      const amountInput = document.getElementById("reloadAmountInput");
+      const dateInput = document.getElementById("reloadDateInput");
+      const concept = document.getElementById("reloadConceptSelect").value;
+      const note = document.getElementById("reloadNoteInput").value.trim();
+      const amount = Number(amountInput.value);
+      const fecha = dateInput.value;
+
+      clearReloadAlerts();
+
+      if (selectedCards.length === 0) {
+        document.getElementById("reloadErrorText").textContent = "Selecciona al menos un usuario en la lista para recargar.";
+        document.getElementById("reloadErrorAlert").style.display = "flex";
+        return;
+      }
+
+      if (!amount || amount <= 0) {
+        document.getElementById("reloadErrorText").textContent = "Ingresa un monto de recarga mayor a $0.";
+        document.getElementById("reloadErrorAlert").style.display = "flex";
+        amountInput.classList.add("error-field");
+        amountInput.focus();
+        return;
+      }
+
+      if (!fecha) {
+        document.getElementById("reloadErrorText").textContent = "Selecciona o elige una fecha para la recarga.";
+        document.getElementById("reloadErrorAlert").style.display = "flex";
+        dateInput.classList.add("error-field");
+        dateInput.focus();
+        return;
+      }
+
+      selectedCards.forEach((c) => {
+        c.saldo += Math.round(amount);
+        c.ultimaRecarga = fecha;
+      });
+
+      const currentDoc = document.getElementById("topDoc").textContent;
+      if (selectedCards.some((c) => c.doc === currentDoc)) {
+        cupoDisponible += Math.round(amount);
+        renderCupoStats();
+      }
+
+      const tbody = document.getElementById("historyBody");
+      const tr = document.createElement("tr");
+      const code = "#RC-" + Math.floor(100 + Math.random() * 899);
+      tr.innerHTML = `
+        <td><strong>${code}</strong></td>
+        <td>${fecha}</td>
+        <td>${selectedCards.length} tarjeta(s)</td>
+        <td>${concept} de ${formatCOP(amount)} c/u${note ? " · " + note : ""}</td>
+        <td><span class="badge-ok"><svg class="ico"><use href="#i-check"/></svg> Recargado</span></td>
+      `;
+      tbody.prepend(tr);
+
+      document.getElementById("reloadSuccessText").textContent =
+        "Se recargaron " +
+        selectedCards.length +
+        " tarjeta(s) con " +
+        formatCOP(amount) +
+        " (" +
+        concept +
+        ", fecha " +
+        fecha +
+        ").";
+      document.getElementById("reloadSuccessAlert").style.display = "flex";
+      amountInput.value = "";
+      document.getElementById("reloadNoteInput").value = "";
+      renderCardsManagement();
+    }
+
     function renderCardsTable() {
       const tbody = document.getElementById("cardsTableBody");
       tbody.innerHTML = tarjetasUsuarios
         .map(
           (c, idx) => `
           <tr>
+            <td>
+              <input type="checkbox" ${c.selected ? "checked" : ""} onchange="toggleUserSelection(${idx}, this.checked)" />
+            </td>
             <td><strong>${c.titular}</strong></td>
             <td>${c.doc}</td>
             <td>${c.tarjeta}</td>
             <td><strong>${formatCOP(c.saldo)}</strong></td>
+            <td>${c.ultimaRecarga}</td>
             <td>
               <span class="${c.bloqueada ? "badge-err" : "badge-ok"}">
                 ${c.bloqueada ? "Bloqueada" : "Activa"}
@@ -2293,7 +2501,7 @@
     function toggleCardBlock(idx) {
       const card = tarjetasUsuarios[idx];
       card.bloqueada = !card.bloqueada;
-      renderCardsTable();
+      renderCardsManagement();
       const alertBox = document.getElementById("cardActionAlert");
       document.getElementById("cardActionText").textContent =
         "Tarjeta " + card.tarjeta + " de " + card.titular + (card.bloqueada ? " bloqueada." : " desbloqueada.");
