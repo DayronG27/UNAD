@@ -379,6 +379,21 @@
       background: #d9e8fc;
     }
 
+    .btn-danger-mini {
+      background: var(--alerta-bg);
+      color: var(--alerta);
+      border: 1px solid #fecdca;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-danger-mini:hover {
+      background: #fee4e2;
+    }
+
     .auth-links {
       display: flex;
       justify-content: space-between;
@@ -602,21 +617,26 @@
       flex-shrink: 0;
     }
 
-    .quick-grid {
+    .quick-grid,
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       margin-bottom: 18px;
     }
 
-    .quick-card {
+    .quick-card,
+    .kpi-card {
       background: var(--blanco);
       border: 1px solid var(--borde);
       border-radius: 18px;
       padding: 20px;
+      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.04);
+    }
+
+    .quick-card {
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.04);
     }
 
     .quick-card:hover {
@@ -654,21 +674,6 @@
       line-height: 1.45;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin: 18px 0 20px;
-    }
-
-    .kpi-card {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.04);
-    }
-
     .kpi-num {
       font-size: 28px;
       font-weight: 700;
@@ -676,7 +681,6 @@
       margin: 6px 0 4px;
     }
 
-    /* ---------- CARRITO Y GESTION ---------- */
     .cart-layout {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
@@ -773,7 +777,6 @@
       gap: 7px;
     }
 
-    /* ---------- ENTREGA (RETIRO Y DOMICILIO) ---------- */
     .mode-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -830,7 +833,6 @@
       border-color: var(--azul-principal);
     }
 
-    /* ---------- TABLAS ---------- */
     .table-wrap {
       overflow-x: auto;
       border-radius: 18px;
@@ -875,9 +877,9 @@
       gap: 5px;
     }
 
-    .badge-wait {
-      background: var(--azul-claro);
-      color: var(--azul-principal);
+    .badge-err {
+      background: var(--alerta-bg);
+      color: var(--alerta);
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 700;
@@ -885,6 +887,14 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+    }
+
+    .pqrs-card {
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--azul-hielo);
     }
 
     @media (max-width: 920px) {
@@ -1120,7 +1130,7 @@
               <svg class="ico"><use href="#i-user-plus"/></svg> NUEVO REGISTRO
             </span>
             <h1>Crea tu cuenta de acceso</h1>
-            <p>Registra tus datos básicos y define una clave numérica de 6 dígitos para administrar tu cupo y tus entregas.</p>
+            <p>Registra tus datos básicos y define una clave numérica de 6 dígitos para administrar tu acceso.</p>
           </div>
 
           <div class="hero-visual">
@@ -1282,18 +1292,7 @@
         </div>
 
         <div class="side-sec">Menú principal</div>
-        <button type="button" class="menu-item active" data-nav="panel" onclick="goScreen('panel')">
-          <svg class="ico"><use href="#i-grid"/></svg> <span id="navPanelLabel">Panel principal</span>
-        </button>
-        <button type="button" class="menu-item" data-nav="carrito" onclick="goScreen('carrito')">
-          <svg class="ico"><use href="#i-cart"/></svg> Carrito
-        </button>
-        <button type="button" class="menu-item" data-nav="turno" onclick="goScreen('turno')">
-          <svg class="ico"><use href="#i-truck"/></svg> Entrega
-        </button>
-        <button type="button" class="menu-item" data-nav="historial" onclick="goScreen('historial')">
-          <svg class="ico"><use href="#i-history"/></svg> Historial
-        </button>
+        <div id="dynamicSidebarNav"></div>
 
         <div class="side-sec">Cuenta</div>
         <button type="button" class="menu-item" onclick="goScreen('login')">
@@ -1326,155 +1325,54 @@
         </div>
       </div>
 
-      <!-- PANEL PRINCIPAL (DINAMICO POR ROL) -->
-      <div id="view-panel" class="page">
-        <div class="eyebrow">
-          <svg class="ico"><use href="#i-grid"/></svg> <span id="panelEyebrow">Panel principal</span>
-        </div>
-        <h1 id="panelTitle">Bienvenido al Fondo Solidario</h1>
-        <p class="sub" id="panelSub">Revisa tu cupo en dinero disponible y accede a tu carrito, entrega o historial.</p>
+      <!-- ================= VISTAS BENEFICIARIO ================= -->
+      <div id="view-panel" class="page" style="display: none;">
+        <div class="eyebrow"><svg class="ico"><use href="#i-grid"/></svg> Panel principal</div>
+        <h1>Bienvenido al Fondo Solidario</h1>
+        <p class="sub">Revisa tu cupo en dinero disponible y accede a tu carrito, entrega o historial.</p>
 
-        <!-- Vista Beneficiario -->
-        <div id="rolePanelBeneficiario">
-          <div class="cupo-banner">
-            <div>
-              <span class="pill-light">
-                <svg class="ico"><use href="#i-wallet"/></svg> CUPO DISPONIBLE EN DINERO
-              </span>
-              <div class="cupo-big"><span id="cupoRestanteNum">$92.000</span> <span id="cupoTotalLabel">/ $120.000</span></div>
-              <div class="bar-track">
-                <div class="bar-fill" id="cupoBarFill"></div>
-              </div>
-              <small id="cupoPctLabel">77% de tu cupo mensual disponible</small>
-            </div>
-            <div class="money-ring" id="cupoRingLabel">77%</div>
+        <div class="cupo-banner">
+          <div>
+            <span class="pill-light"><svg class="ico"><use href="#i-wallet"/></svg> CUPO DISPONIBLE EN DINERO</span>
+            <div class="cupo-big"><span id="cupoRestanteNum">$92.000</span> <span>/ $120.000</span></div>
+            <div class="bar-track"><div class="bar-fill" id="cupoBarFill"></div></div>
+            <small id="cupoPctLabel">77% de tu cupo mensual disponible</small>
           </div>
-
-          <div class="quick-grid">
-            <div class="quick-card" onclick="goScreen('carrito')">
-              <div class="quick-top">
-                <span class="eyebrow">Carrito</span>
-                <div class="quick-ico"><svg class="ico-lg"><use href="#i-cart"/></svg></div>
-              </div>
-              <h3>Ir al carrito</h3>
-              <p>Agrega alimentos básicos y controla el valor total según tu dinero disponible.</p>
-            </div>
-
-            <div class="quick-card" onclick="goScreen('turno')">
-              <div class="quick-top">
-                <span class="eyebrow">Entrega</span>
-                <div class="quick-ico"><svg class="ico-lg"><use href="#i-truck"/></svg></div>
-              </div>
-              <h3>Retiro o domicilio</h3>
-              <p>Elige recoger en punto o recibir envío a domicilio en fecha y franja horaria.</p>
-            </div>
-
-            <div class="quick-card" onclick="goScreen('historial')">
-              <div class="quick-top">
-                <span class="eyebrow">Historial</span>
-                <div class="quick-ico"><svg class="ico-lg"><use href="#i-history"/></svg></div>
-              </div>
-              <h3>Ver historial</h3>
-              <p>Consulta tus compras con cupo, retiros, domicilios y entregas anteriores.</p>
-            </div>
-          </div>
+          <div class="money-ring" id="cupoRingLabel">77%</div>
         </div>
 
-        <!-- Vista Tendero / Punto -->
-        <div id="rolePanelPunto" style="display: none;">
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="eyebrow">Turnos en punto</div>
-              <div class="kpi-num" id="puntoTurnosCount">2</div>
-              <p style="margin:0; color:var(--gris); font-size:13px;">Pedidos listos para entregar en sede.</p>
+        <div class="quick-grid">
+          <div class="quick-card" onclick="goScreen('carrito')">
+            <div class="quick-top">
+              <span class="eyebrow">Carrito</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-cart"/></svg></div>
             </div>
-            <div class="kpi-card">
-              <div class="eyebrow">Envíos a domicilio</div>
-              <div class="kpi-num" id="puntoDomiciliosCount">1</div>
-              <p style="margin:0; color:var(--gris); font-size:13px;">Despachos programados a dirección.</p>
-            </div>
-            <div class="kpi-card">
-              <div class="eyebrow">Punto activo</div>
-              <div class="kpi-num" id="puntoNombreKpi">Centro Norte</div>
-              <p style="margin:0; color:var(--gris); font-size:13px;">Operación habilitada para despacho.</p>
-            </div>
+            <h3>Ir al carrito</h3>
+            <p>Agrega alimentos básicos y controla el valor total según tu dinero disponible.</p>
           </div>
 
-          <div class="card-box">
-            <div class="eyebrow">Despacho y entrega de pedidos</div>
-            <h3 style="margin: 6px 0 12px; color: var(--azul-oscuro);">Cola de entregas pendientes</h3>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Pedido</th>
-                    <th>Modalidad</th>
-                    <th>Destino / Dirección</th>
-                    <th>Estado</th>
-                    <th>Acción</th>
-                  </tr>
-                </thead>
-                <tbody id="puntoQueueBody"></tbody>
-              </table>
+          <div class="quick-card" onclick="goScreen('turno')">
+            <div class="quick-top">
+              <span class="eyebrow">Entrega</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-truck"/></svg></div>
             </div>
-          </div>
-        </div>
-
-        <!-- Vista Admin -->
-        <div id="rolePanelAdmin" style="display: none;">
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="eyebrow">Cupo mensual base</div>
-              <div class="kpi-num" id="adminCupoBaseKpi">$120.000</div>
-              <p style="margin:0; color:var(--gris); font-size:13px;">Monto asignado por beneficiario.</p>
-            </div>
-            <div class="kpi-card">
-              <div class="eyebrow">Saldo disponible actual</div>
-              <div class="kpi-num" id="adminCupoDispKpi">$92.000</div>
-              <p style="margin:0; color:var(--gris); font-size:13px;">Remanente del ciclo activo.</p>
-            </div>
-            <div class="kpi-card">
-              <div class="eyebrow">Cobertura de entrega</div>
-              <div class="kpi-num">Punto + Domicilio</div>
-              <p style="margin:0; color:var(--gris); font-size:13px;">Retiro en sede y envío a domicilio activos.</p>
-            </div>
+            <h3>Retiro o domicilio</h3>
+            <p>Elige recoger en punto o recibir envío a domicilio en fecha y franja horaria.</p>
           </div>
 
-          <div class="card-box" style="max-width: 680px;">
-            <div class="eyebrow">Parámetros del fondo</div>
-            <h3 style="margin: 6px 0 12px; color: var(--azul-oscuro);">Ajustar cupo mensual y punto principal</h3>
-
-            <label class="field-label" for="adminCupoInput">Nuevo cupo disponible en dinero (COP)</label>
-            <input id="adminCupoInput" class="input-box" type="number" min="10000" step="5000" value="92000" oninput="clearAdminAlert()" />
-
-            <label class="field-label" for="adminSedeSelect">Punto de operación asignado</label>
-            <select id="adminSedeSelect" class="input-box" onchange="clearAdminAlert()">
-              <option value="Centro Norte">Centro Norte — Cra. 11 # 18-40</option>
-              <option value="Plaza Central">Plaza Central — Calle 20 # 9-15</option>
-              <option value="Sur Oriental">Sur Oriental — Av. Colón # 4-22</option>
-            </select>
-
-            <div class="alert-warn" id="adminErrorAlert">
-              <svg class="ico"><use href="#i-alert"/></svg>
-              <span id="adminErrorText">Ingresa un monto de cupo válido mayor a $0.</span>
+          <div class="quick-card" onclick="goScreen('historial')">
+            <div class="quick-top">
+              <span class="eyebrow">Historial</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-history"/></svg></div>
             </div>
-            <div class="alert-ok" id="adminSavedAlert">
-              <svg class="ico"><use href="#i-check"/></svg>
-              <span>Parámetros actualizados correctamente para el ciclo.</span>
-            </div>
-
-            <button type="button" class="btn-primary" onclick="saveAdminSettings()">
-              <svg class="ico"><use href="#i-check"/></svg> Guardar configuración
-            </button>
+            <h3>Ver historial</h3>
+            <p>Consulta tus compras, entregas, envíos a domicilio y envía una PQRS.</p>
           </div>
         </div>
       </div>
 
-      <!-- CARRITO -->
       <div id="view-carrito" class="page" style="display: none;">
-        <div class="eyebrow">
-          <svg class="ico"><use href="#i-cart"/></svg> Selección de productos
-        </div>
+        <div class="eyebrow"><svg class="ico"><use href="#i-cart"/></svg> Selección de productos</div>
         <h1>Carrito de ración</h1>
         <p class="sub">Añade o quita productos y revisa el total en dinero frente a tu cupo disponible.</p>
 
@@ -1507,11 +1405,8 @@
         </div>
       </div>
 
-      <!-- ENTREGA (RETIRO EN PUNTO O ENVIO A DOMICILIO) -->
       <div id="view-turno" class="page" style="display: none;">
-        <div class="eyebrow">
-          <svg class="ico"><use href="#i-truck"/></svg> Programación de entrega
-        </div>
+        <div class="eyebrow"><svg class="ico"><use href="#i-truck"/></svg> Programación de entrega</div>
         <h1>Retiro o envío a domicilio</h1>
         <p class="sub">Elige si deseas reclamar en punto o recibir el pedido con envío a domicilio.</p>
 
@@ -1527,9 +1422,7 @@
           </div>
 
           <div id="retiroFields">
-            <label class="field-label" for="sedeSelect">
-              <svg class="ico"><use href="#i-pin"/></svg> Punto de entrega
-            </label>
+            <label class="field-label" for="sedeSelect"><svg class="ico"><use href="#i-pin"/></svg> Punto de entrega</label>
             <select id="sedeSelect" class="input-box" onchange="updateSedeLabel()">
               <option value="Centro Norte">Centro Norte — Cra. 11 # 18-40</option>
               <option value="Plaza Central">Plaza Central — Calle 20 # 9-15</option>
@@ -1538,23 +1431,17 @@
           </div>
 
           <div id="domicilioFields" style="display: none;">
-            <label class="field-label" for="direccionDomicilio">
-              <svg class="ico"><use href="#i-truck"/></svg> Dirección de envío a domicilio
-            </label>
+            <label class="field-label" for="direccionDomicilio"><svg class="ico"><use href="#i-truck"/></svg> Dirección de envío a domicilio</label>
             <input id="direccionDomicilio" class="input-box" type="text" placeholder="Ej. Calle 15 # 8-24, Barrio Centro" oninput="clearTurnoError()" />
 
             <label class="field-label" for="referenciaDomicilio">Barrio o referencia (opcional)</label>
             <input id="referenciaDomicilio" class="input-box" type="text" placeholder="Ej. Casa azul, portería o piso 2" oninput="clearTurnoError()" />
           </div>
 
-          <label class="field-label" for="fechaTurno">
-            <svg class="ico"><use href="#i-calendar"/></svg> Fecha de entrega
-          </label>
+          <label class="field-label" for="fechaTurno"><svg class="ico"><use href="#i-calendar"/></svg> Fecha de entrega</label>
           <input id="fechaTurno" type="date" class="input-box" value="2026-12-12" oninput="clearTurnoError()" />
 
-          <label class="field-label">
-            <svg class="ico"><use href="#i-clock"/></svg> Franja horaria disponible
-          </label>
+          <label class="field-label"><svg class="ico"><use href="#i-clock"/></svg> Franja horaria disponible</label>
           <div class="slot-grid" id="slotGrid">
             <button type="button" class="slot-btn active" onclick="selectSlot(this, '08:00 AM - 09:30 AM')">
               <svg class="ico"><use href="#i-clock"/></svg> 08:00 - 09:30
@@ -1587,15 +1474,12 @@
         </div>
       </div>
 
-      <!-- HISTORIAL -->
       <div id="view-historial" class="page" style="display: none;">
-        <div class="eyebrow">
-          <svg class="ico"><use href="#i-history"/></svg> Trazabilidad y comprobantes
-        </div>
+        <div class="eyebrow"><svg class="ico"><use href="#i-history"/></svg> Trazabilidad y PQRS</div>
         <h1>Historial de movimientos</h1>
-        <p class="sub">Consulta tus compras con cupo, retiros en punto y envíos a domicilio.</p>
+        <p class="sub">Consulta tus compras, retiros, envíos a domicilio o radica una PQRS para el punto de venta.</p>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="margin-bottom: 20px;">
           <table>
             <thead>
               <tr>
@@ -1624,6 +1508,228 @@
             </tbody>
           </table>
         </div>
+
+        <div class="card-box" style="max-width: 680px;">
+          <div class="eyebrow">Atención al usuario</div>
+          <h3 style="margin: 6px 0 10px; color: var(--azul-oscuro);">Enviar PQRS al punto de venta</h3>
+          <label class="field-label" for="pqrsTipo">Tipo de solicitud</label>
+          <select id="pqrsTipo" class="input-box">
+            <option value="Petición">Petición</option>
+            <option value="Queja">Queja</option>
+            <option value="Reclamo">Reclamo</option>
+            <option value="Sugerencia">Sugerencia</option>
+          </select>
+          <label class="field-label" for="pqrsMensaje">Mensaje</label>
+          <input id="pqrsMensaje" class="input-box" type="text" placeholder="Describe tu consulta o novedad sobre el pedido o envío" oninput="clearPqrsAlert()" />
+          <div class="alert-warn" id="pqrsErrorAlert">
+            <svg class="ico"><use href="#i-alert"/></svg>
+            <span>Escribe un mensaje antes de enviar tu PQRS.</span>
+          </div>
+          <div class="alert-ok" id="pqrsOkAlert">
+            <svg class="ico"><use href="#i-check"/></svg>
+            <span>PQRS enviada al punto de venta para su lectura.</span>
+          </div>
+          <button type="button" class="btn-secondary" onclick="sendPqrs()">Enviar PQRS</button>
+        </div>
+      </div>
+
+      <!-- ================= VISTAS PUNTO DE VENTA ================= -->
+      <div id="view-punto-panel" class="page" style="display: none;">
+        <div class="eyebrow"><svg class="ico"><use href="#i-pin"/></svg> Operación del punto de venta</div>
+        <h1>Panel de punto de venta</h1>
+        <p class="sub">Accede directamente a stock de productos, estadísticas de pedidos y domicilios, y lectura de PQRS.</p>
+
+        <div class="quick-grid">
+          <div class="quick-card" onclick="goScreen('punto-stock')">
+            <div class="quick-top">
+              <span class="eyebrow">Inventario</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-grid"/></svg></div>
+            </div>
+            <h3>Actualizar stock</h3>
+            <p>Ajusta las unidades disponibles de cada producto en el punto de venta.</p>
+          </div>
+
+          <div class="quick-card" onclick="goScreen('punto-stats')">
+            <div class="quick-top">
+              <span class="eyebrow">Estadísticas</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-truck"/></svg></div>
+            </div>
+            <h3>Pedidos y domicilios</h3>
+            <p>Revisa el volumen de pedidos atendidos y el estado de los envíos a domicilio.</p>
+          </div>
+
+          <div class="quick-card" onclick="goScreen('punto-pqrs')">
+            <div class="quick-top">
+              <span class="eyebrow">PQRS</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-history"/></svg></div>
+            </div>
+            <h3>Lectura de PQRS</h3>
+            <p>Lee y marca como revisadas las PQRS enviadas por los usuarios.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-punto-stock" class="page" style="display: none;">
+        <div class="eyebrow"><svg class="ico"><use href="#i-grid"/></svg> Inventario en punto</div>
+        <h1>Actualizar stock de productos</h1>
+        <p class="sub">Modifica las existencias físicas de cada alimento en el punto de venta.</p>
+
+        <div class="card-box" id="stockListBox" style="max-width: 760px;"></div>
+        <div class="alert-ok" id="stockSavedAlert" style="max-width: 760px;">
+          <svg class="ico"><use href="#i-check"/></svg>
+          <span>Stock actualizado en el punto de venta.</span>
+        </div>
+      </div>
+
+      <div id="view-punto-stats" class="page" style="display: none;">
+        <div class="eyebrow"><svg class="ico"><use href="#i-truck"/></svg> Métricas operativas</div>
+        <h1>Estadísticas de pedidos y envíos a domicilio</h1>
+        <p class="sub">Resumen del movimiento de pedidos y despachos a domicilio en el punto.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="eyebrow">Total pedidos del ciclo</div>
+            <div class="kpi-num">48</div>
+            <p style="margin:0; color:var(--gris); font-size:13px;">41 completados · 7 en proceso.</p>
+          </div>
+          <div class="kpi-card">
+            <div class="eyebrow">Envíos a domicilio</div>
+            <div class="kpi-num">19</div>
+            <p style="margin:0; color:var(--gris); font-size:13px;">15 entregados · 4 en ruta.</p>
+          </div>
+          <div class="kpi-card">
+            <div class="eyebrow">Unidades en stock</div>
+            <div class="kpi-num" id="totalStockUnitsKpi">0</div>
+            <p style="margin:0; color:var(--gris); font-size:13px;">Suma total disponible en tienda.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Canal de entrega</th>
+                <th>Pedidos registrados</th>
+                <th>Entregados</th>
+                <th>En curso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Retiro en punto</strong></td>
+                <td>29</td>
+                <td>26</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td><strong>Envío a domicilio</strong></td>
+                <td>19</td>
+                <td>15</td>
+                <td>4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="view-punto-pqrs" class="page" style="display: none;">
+        <div class="eyebrow"><svg class="ico"><use href="#i-history"/></svg> Buzón de atención</div>
+        <h1>Lectura de PQRS</h1>
+        <p class="sub">Revisa las peticiones, quejas, reclamos y sugerencias radicadas por los usuarios.</p>
+
+        <div class="card-box" id="pqrsInboxBox" style="max-width: 780px;"></div>
+      </div>
+
+      <!-- ================= VISTAS ADMINISTRADOR ================= -->
+      <div id="view-admin-panel" class="page" style="display: none;">
+        <div class="eyebrow"><svg class="ico"><use href="#i-wallet"/></svg> Supervisión general</div>
+        <h1>Panel de administración</h1>
+        <p class="sub">Consulta estadísticas de consumo por tienda y administra saldos y bloqueos de tarjetas.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="eyebrow">Consumo total tiendas</div>
+            <div class="kpi-num" id="adminTotalConsumoKpi">$0</div>
+            <p style="margin:0; color:var(--gris); font-size:13px;">Acumulado del ciclo en puntos activos.</p>
+          </div>
+          <div class="kpi-card">
+            <div class="eyebrow">Tarjetas registradas</div>
+            <div class="kpi-num" id="adminTotalCardsKpi">0</div>
+            <p style="margin:0; color:var(--gris); font-size:13px;">Titulares con saldo asignado.</p>
+          </div>
+          <div class="kpi-card">
+            <div class="eyebrow">Tarjetas bloqueadas</div>
+            <div class="kpi-num" id="adminBlockedCardsKpi">0</div>
+            <p style="margin:0; color:var(--gris); font-size:13px;">Bloqueos activos por seguridad o control.</p>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <div class="quick-card" onclick="goScreen('admin-consumo')">
+            <div class="quick-top">
+              <span class="eyebrow">Consumo</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-pin"/></svg></div>
+            </div>
+            <h3>Consumo en cada tienda</h3>
+            <p>Observa cuánto cupo se ha consumido y cuánto resta en cada punto/tienda.</p>
+          </div>
+
+          <div class="quick-card" onclick="goScreen('admin-tarjetas')">
+            <div class="quick-top">
+              <span class="eyebrow">Tarjetas</span>
+              <div class="quick-ico"><svg class="ico-lg"><use href="#i-wallet"/></svg></div>
+            </div>
+            <h3>Saldos y bloqueo de tarjetas</h3>
+            <p>Consulta el saldo de cada usuario propietario de tarjeta y bloquea o habilita tarjetas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-admin-consumo" class="page" style="display: none;">
+        <div class="eyebrow"><svg class="ico"><use href="#i-pin"/></svg> Estadísticas por tienda</div>
+        <h1>Consumo en cada tienda</h1>
+        <p class="sub">Comparativo de consumo en dinero y pedidos atendidos por cada tienda.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tienda / Punto</th>
+                <th>Pedidos</th>
+                <th>Cupo consumido</th>
+                <th>Saldo asignado al punto</th>
+              </tr>
+            </thead>
+            <tbody id="storeConsumptionBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="view-admin-tarjetas" class="page" style="display: none;">
+        <div class="eyebrow"><svg class="ico"><use href="#i-wallet"/></svg> Control de tarjetas</div>
+        <h1>Saldo de usuarios y bloqueo de tarjetas</h1>
+        <p class="sub">Revisa el saldo disponible de cada propietario de tarjeta y realiza bloqueos o desbloqueos.</p>
+
+        <div class="alert-ok" id="cardActionAlert">
+          <svg class="ico"><use href="#i-check"/></svg>
+          <span id="cardActionText">Estado de la tarjeta actualizado.</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Titular / Usuario</th>
+                <th>Documento</th>
+                <th>N.º Tarjeta</th>
+                <th>Saldo disponible</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="cardsTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -1637,18 +1743,31 @@
     let franjaSeleccionada = "08:00 AM - 09:30 AM";
     const usuariosRegistrados = {};
 
-    const entregasPendientes = [
-      { code: "#FS-201", modo: "Retiro en punto", destino: "Centro Norte", detalle: "08:00 AM - 09:30 AM", estado: "Pendiente" },
-      { code: "#FS-202", modo: "Envío a domicilio", destino: "Cra. 9 # 19-42, Centro", detalle: "09:30 AM - 11:00 AM", estado: "En ruta" },
-      { code: "#FS-203", modo: "Retiro en punto", destino: "Centro Norte", detalle: "02:00 PM - 03:30 PM", estado: "Pendiente" }
+    const productos = [
+      { img: "img-arroz", nombre: "Arroz blanco (bolsa 2 kg)", precio: 7500, qty: 1, stock: 45 },
+      { img: "img-frijol", nombre: "Fríjol cargamanto (bolsa 1.5 kg)", precio: 8500, qty: 1, stock: 32 },
+      { img: "img-aceite", nombre: "Aceite vegetal (botella 1 L)", precio: 9000, qty: 0, stock: 28 },
+      { img: "img-panela", nombre: "Panela en bloque (unidad)", precio: 4500, qty: 0, stock: 60 },
+      { img: "img-lenteja", nombre: "Lenteja seleccionada (bolsa 1 kg)", precio: 5000, qty: 0, stock: 40 }
     ];
 
-    const productos = [
-      { img: "img-arroz", nombre: "Arroz blanco (bolsa 2 kg)", precio: 7500, qty: 1 },
-      { img: "img-frijol", nombre: "Fríjol cargamanto (bolsa 1.5 kg)", precio: 8500, qty: 1 },
-      { img: "img-aceite", nombre: "Aceite vegetal (botella 1 L)", precio: 9000, qty: 0 },
-      { img: "img-panela", nombre: "Panela en bloque (unidad)", precio: 4500, qty: 0 },
-      { img: "img-lenteja", nombre: "Lenteja seleccionada (bolsa 1 kg)", precio: 5000, qty: 0 }
+    const pqrsList = [
+      { id: "PQRS-01", tipo: "Queja", usuario: "1052345678", fecha: "2026-12-06", msg: "El envío a domicilio llegó cerca del final de la franja horaria.", leida: false },
+      { id: "PQRS-02", tipo: "Petición", usuario: "1098451230", fecha: "2026-12-07", msg: "Solicito confirmación del turno de retiro en Centro Norte para esta semana.", leida: false },
+      { id: "PQRS-03", tipo: "Sugerencia", usuario: "1023498761", fecha: "2026-12-08", msg: "Sería útil incluir bolsas de harina de maíz en el catálogo del carrito.", leida: true }
+    ];
+
+    const tiendasConsumo = [
+      { tienda: "Centro Norte", pedidos: 21, consumo: 584000, asignado: 900000 },
+      { tienda: "Plaza Central", pedidos: 16, consumo: 432000, asignado: 750000 },
+      { tienda: "Sur Oriental", pedidos: 11, consumo: 298000, asignado: 600000 }
+    ];
+
+    const tarjetasUsuarios = [
+      { titular: "Carlos Mendoza", doc: "1052345678", tarjeta: "**** 4821", saldo: 92000, bloqueada: false },
+      { titular: "Lucía Ramírez", doc: "1098451230", tarjeta: "**** 7390", saldo: 120000, bloqueada: false },
+      { titular: "Andrés Ospina", doc: "1023498761", tarjeta: "**** 1504", saldo: 34500, bloqueada: true },
+      { titular: "Sofía Herrera", doc: "1076543219", tarjeta: "**** 9012", saldo: 78000, bloqueada: false }
     ];
 
     function formatCOP(valor) {
@@ -1733,128 +1852,455 @@
       rolActual = finalRole;
       document.getElementById("topDoc").textContent = docVal;
       document.getElementById("topRoleText").textContent = finalRole;
-      applyRoleView();
-      goScreen("panel");
-    }
+      buildSidebarForRole();
 
-    function applyRoleView() {
-      const isPunto = rolActual === "Punto";
-      const isAdmin = rolActual === "Admin";
-
-      document.getElementById("rolePanelBeneficiario").style.display = !isPunto && !isAdmin ? "block" : "none";
-      document.getElementById("rolePanelPunto").style.display = isPunto ? "block" : "none";
-      document.getElementById("rolePanelAdmin").style.display = isAdmin ? "block" : "none";
-
-      if (isPunto) {
-        document.getElementById("navPanelLabel").textContent = "Panel de punto";
-        document.getElementById("panelEyebrow").textContent = "Operación en punto / tendero";
-        document.getElementById("panelTitle").textContent = "Panel del tendero y punto";
-        document.getElementById("panelSub").textContent = "Gestiona retiros en sede y envíos a domicilio programados.";
-        renderPuntoQueue();
-      } else if (isAdmin) {
-        document.getElementById("navPanelLabel").textContent = "Panel de admin";
-        document.getElementById("panelEyebrow").textContent = "Administración del fondo";
-        document.getElementById("panelTitle").textContent = "Panel de administración";
-        document.getElementById("panelSub").textContent = "Configura el cupo disponible en dinero y el punto principal.";
-        document.getElementById("adminCupoInput").value = cupoDisponible;
-        document.getElementById("adminSedeSelect").value = document.getElementById("sidePuntoText").textContent;
-        renderAdminStats();
+      if (finalRole === "Punto") {
+        goScreen("punto-panel");
+      } else if (finalRole === "Admin") {
+        goScreen("admin-panel");
       } else {
-        document.getElementById("navPanelLabel").textContent = "Panel principal";
-        document.getElementById("panelEyebrow").textContent = "Panel principal";
-        document.getElementById("panelTitle").textContent = "Bienvenido al Fondo Solidario";
-        document.getElementById("panelSub").textContent = "Revisa tu cupo en dinero disponible y accede a tu carrito, entrega o historial.";
+        goScreen("panel");
       }
     }
 
-    function renderPuntoQueue() {
-      const tbody = document.getElementById("puntoQueueBody");
-      tbody.innerHTML = "";
+    function buildSidebarForRole() {
+      const nav = document.getElementById("dynamicSidebarNav");
+      let items = [];
 
-      const pendientes = entregasPendientes.filter((e) => e.estado !== "Entregado");
-      const domCount = pendientes.filter((e) => e.modo === "Envío a domicilio").length;
-      const puntoCount = pendientes.filter((e) => e.modo === "Retiro en punto").length;
+      if (rolActual === "Punto") {
+        items = [
+          { id: "punto-panel", icon: "i-grid", label: "Panel de punto" },
+          { id: "punto-stock", icon: "i-cart", label: "Stock de productos" },
+          { id: "punto-stats", icon: "i-truck", label: "Estadísticas" },
+          { id: "punto-pqrs", icon: "i-history", label: "Lectura de PQRS" }
+        ];
+      } else if (rolActual === "Admin") {
+        items = [
+          { id: "admin-panel", icon: "i-grid", label: "Panel de admin" },
+          { id: "admin-consumo", icon: "i-pin", label: "Consumo por tienda" },
+          { id: "admin-tarjetas", icon: "i-wallet", label: "Saldos y tarjetas" }
+        ];
+      } else {
+        items = [
+          { id: "panel", icon: "i-grid", label: "Panel principal" },
+          { id: "carrito", icon: "i-cart", label: "Carrito" },
+          { id: "turno", icon: "i-truck", label: "Entrega" },
+          { id: "historial", icon: "i-history", label: "Historial" }
+        ];
+      }
 
-      document.getElementById("puntoTurnosCount").textContent = puntoCount;
-      document.getElementById("puntoDomiciliosCount").textContent = domCount;
-      document.getElementById("puntoNombreKpi").textContent = document.getElementById("sidePuntoText").textContent;
+      nav.innerHTML = items
+        .map(
+          (item) => `
+          <button type="button" class="menu-item" data-nav="${item.id}" onclick="goScreen('${item.id}')">
+            <svg class="ico"><use href="#${item.icon}"/></svg> ${item.label}
+          </button>
+        `
+        )
+        .join("");
+    }
 
-      if (pendientes.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5" style="text-align:center; color:var(--gris);">
-              No hay entregas pendientes por despachar en este momento.
-            </td>
-          </tr>
+    function goScreen(target) {
+      const screens = ["login", "registro", "recuperar", "app"];
+      screens.forEach((s) => {
+        const el = document.getElementById("screen-" + s);
+        if (el) el.classList.toggle("active", s === target);
+      });
+
+      const appViews = [
+        "panel",
+        "carrito",
+        "turno",
+        "historial",
+        "punto-panel",
+        "punto-stock",
+        "punto-stats",
+        "punto-pqrs",
+        "admin-panel",
+        "admin-consumo",
+        "admin-tarjetas"
+      ];
+
+      if (appViews.includes(target)) {
+        document.getElementById("screen-app").classList.add("active");
+        appViews.forEach((v) => {
+          const el = document.getElementById("view-" + v);
+          if (el) el.style.display = v === target ? "block" : "none";
+        });
+
+        document.querySelectorAll(".menu-item[data-nav]").forEach((m) => {
+          m.classList.toggle("active", m.dataset.nav === target);
+        });
+
+        renderCupoStats();
+        if (target === "carrito") renderProducts();
+        if (target === "punto-stock") renderStockEditor();
+        if (target === "punto-stats") renderPuntoStats();
+        if (target === "punto-pqrs") renderPqrsInbox();
+        if (target === "admin-panel") renderAdminSummary();
+        if (target === "admin-consumo") renderStoreConsumption();
+        if (target === "admin-tarjetas") renderCardsTable();
+      }
+    }
+
+    /* ---------- BENEFICIARIO ---------- */
+    function renderCupoStats() {
+      const pct = Math.max(0, Math.min(100, Math.round((cupoDisponible / CUPO_TOTAL) * 100)));
+      document.getElementById("cupoRestanteNum").textContent = formatCOP(cupoDisponible);
+      document.getElementById("cupoBarFill").style.width = pct + "%";
+      document.getElementById("cupoPctLabel").textContent = pct + "% de tu cupo mensual disponible";
+      document.getElementById("cupoRingLabel").textContent = pct + "%";
+      document.getElementById("sideCupoText").textContent =
+        formatCOP(cupoDisponible) + " / " + formatCOP(CUPO_TOTAL);
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("productsList");
+      container.innerHTML = "";
+
+      productos.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div class="item-left">
+            <div class="prod-thumb"><svg width="40" height="40"><use href="#${p.img}"/></svg></div>
+            <div>
+              <strong>${p.nombre}</strong>
+              <div style="font-size:12px; color:var(--gris);">${formatCOP(p.precio)} por unidad · Stock: ${p.stock}</div>
+            </div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span style="min-width:22px; text-align:center; font-weight:700;">${p.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
         `;
+        container.appendChild(row);
+      });
+
+      updateCartSummary();
+    }
+
+    function changeQty(idx, delta) {
+      const nextQty = productos[idx].qty + delta;
+      if (nextQty < 0) return;
+      productos[idx].qty = nextQty;
+      document.getElementById("cartSavedAlert").style.display = "none";
+      renderProducts();
+    }
+
+    function getCartTotal() {
+      return productos.reduce((acc, item) => acc + item.qty * item.precio, 0);
+    }
+
+    function showCartError(msg) {
+      const el = document.getElementById("cartErrorAlert");
+      document.getElementById("cartErrorText").textContent = msg;
+      el.style.display = "flex";
+    }
+
+    function clearCartError() {
+      document.getElementById("cartErrorAlert").style.display = "none";
+    }
+
+    function updateCartSummary() {
+      const total = getCartTotal();
+      const after = cupoDisponible - total;
+      const over = after < 0;
+
+      document.getElementById("cartTotal").textContent = formatCOP(total);
+      document.getElementById("currentCupoLabel").textContent = formatCOP(cupoDisponible);
+      document.getElementById("remainingCupoLabel").textContent = formatCOP(Math.max(0, after));
+
+      if (over) {
+        showCartError("El valor del carrito supera tu cupo disponible. Reduce cantidades para continuar.");
+      } else {
+        clearCartError();
+      }
+    }
+
+    function confirmCart() {
+      const total = getCartTotal();
+      if (total <= 0) {
+        showCartError("Tu carrito está vacío. Agrega al menos un producto antes de confirmar.");
+        return;
+      }
+      if (total > cupoDisponible) {
+        showCartError("El valor del carrito supera tu cupo disponible. Reduce cantidades para continuar.");
         return;
       }
 
-      entregasPendientes.forEach((item, idx) => {
-        if (item.estado === "Entregado") return;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${item.code}</strong></td>
-          <td>${item.modo}</td>
-          <td>${item.destino} (${item.detalle})</td>
-          <td><span class="badge-wait">${item.estado}</span></td>
-          <td><button type="button" class="btn-mini" onclick="markDelivered(${idx})">Marcar entregado</button></td>
-        `;
-        tbody.appendChild(tr);
+      clearCartError();
+      cupoDisponible = cupoDisponible - total;
+      productos.forEach((p) => {
+        p.stock = Math.max(0, p.stock - p.qty);
+        p.qty = 0;
       });
-    }
+      tiendasConsumo[0].consumo += total;
+      tiendasConsumo[0].pedidos += 1;
 
-    function markDelivered(idx) {
-      const item = entregasPendientes[idx];
-      item.estado = "Entregado";
-      renderPuntoQueue();
+      renderCupoStats();
+      renderProducts();
+      document.getElementById("cartSavedAlert").style.display = "flex";
 
       const tbody = document.getElementById("historyBody");
       const tr = document.createElement("tr");
+      const code = "#FS-" + Math.floor(110 + Math.random() * 890);
+      const sede = document.getElementById("sedeSelect").value;
       tr.innerHTML = `
-        <td><strong>${item.code}</strong></td>
+        <td><strong>${code}</strong></td>
         <td>2026-12-08</td>
-        <td>${item.destino}</td>
-        <td>${item.modo} (${item.detalle})</td>
-        <td><span class="badge-ok"><svg class="ico"><use href="#i-check"/></svg> Entregado</span></td>
+        <td>${sede}</td>
+        <td>Carrito confirmado (${formatCOP(total)})</td>
+        <td><span class="badge-ok"><svg class="ico"><use href="#i-check"/></svg> Confirmado</span></td>
       `;
       tbody.prepend(tr);
     }
 
-    function renderAdminStats() {
-      document.getElementById("adminCupoBaseKpi").textContent = formatCOP(CUPO_TOTAL);
-      document.getElementById("adminCupoDispKpi").textContent = formatCOP(cupoDisponible);
+    function selectDeliveryMode(mode) {
+      modalidadEntrega = mode;
+      const isDomicilio = mode === "Envío a domicilio";
+      document.getElementById("modeRetiroBtn").classList.toggle("active", !isDomicilio);
+      document.getElementById("modeDomicilioBtn").classList.toggle("active", isDomicilio);
+      document.getElementById("retiroFields").style.display = isDomicilio ? "none" : "block";
+      document.getElementById("domicilioFields").style.display = isDomicilio ? "block" : "none";
+      clearTurnoError();
     }
 
-    function clearAdminAlert() {
-      document.getElementById("adminErrorAlert").style.display = "none";
-      document.getElementById("adminSavedAlert").style.display = "none";
-      document.getElementById("adminCupoInput").classList.remove("error-field");
+    function selectSlot(btn, slotLabel) {
+      franjaSeleccionada = slotLabel;
+      document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
     }
 
-    function saveAdminSettings() {
-      const inputEl = document.getElementById("adminCupoInput");
-      const val = Number(inputEl.value);
-      const sede = document.getElementById("adminSedeSelect").value;
+    function updateSedeLabel() {
+      const sede = document.getElementById("sedeSelect").value;
+      document.getElementById("sidePuntoText").textContent = sede;
+    }
 
-      if (!val || val <= 0) {
-        clearAdminAlert();
-        document.getElementById("adminErrorText").textContent = "Ingresa un monto de cupo mayor a $0.";
-        document.getElementById("adminErrorAlert").style.display = "flex";
+    function showTurnoError(msg, fieldId) {
+      const el = document.getElementById("turnoErrorAlert");
+      document.getElementById("turnoErrorText").textContent = msg;
+      el.style.display = "flex";
+      if (fieldId) {
+        const inputEl = document.getElementById(fieldId);
         inputEl.classList.add("error-field");
         inputEl.focus();
+      }
+    }
+
+    function clearTurnoError() {
+      document.getElementById("turnoErrorAlert").style.display = "none";
+      ["fechaTurno", "direccionDomicilio"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("error-field");
+      });
+    }
+
+    function confirmTurno() {
+      const sede = document.getElementById("sedeSelect").value;
+      const fechaInput = document.getElementById("fechaTurno");
+      const fecha = fechaInput.value;
+      const dirInput = document.getElementById("direccionDomicilio");
+      const refInput = document.getElementById("referenciaDomicilio");
+
+      if (modalidadEntrega === "Envío a domicilio") {
+        const dir = dirInput.value.trim();
+        if (!dir) {
+          showTurnoError("Ingresa la dirección de envío a domicilio antes de confirmar.", "direccionDomicilio");
+          return;
+        }
+      }
+
+      if (!fecha) {
+        showTurnoError("Selecciona una fecha de entrega antes de confirmar.", "fechaTurno");
         return;
       }
 
-      clearAdminAlert();
-      cupoDisponible = Math.min(CUPO_TOTAL, Math.round(val));
-      document.getElementById("sidePuntoText").textContent = sede;
-      document.getElementById("sedeSelect").value = sede;
-      renderCupoStats();
-      renderAdminStats();
-      document.getElementById("adminSavedAlert").style.display = "flex";
+      clearTurnoError();
+      const destino =
+        modalidadEntrega === "Envío a domicilio"
+          ? dirInput.value.trim() + (refInput.value.trim() ? " (" + refInput.value.trim() + ")" : "")
+          : sede;
+
+      if (modalidadEntrega === "Retiro en punto") {
+        document.getElementById("sidePuntoText").textContent = sede;
+      }
+
+      const code = "#FS-" + Math.floor(110 + Math.random() * 890);
+      document.getElementById("turnoConfirmText").textContent =
+        modalidadEntrega + " programado para " + fecha + " (" + franjaSeleccionada + ").";
+      document.getElementById("turnoConfirmAlert").style.display = "flex";
+
+      const tbody = document.getElementById("historyBody");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${code}</strong></td>
+        <td>${fecha}</td>
+        <td>${destino}</td>
+        <td>${modalidadEntrega} (${franjaSeleccionada})</td>
+        <td><span class="badge-ok"><svg class="ico"><use href="#i-check"/></svg> Programado</span></td>
+      `;
+      tbody.prepend(tr);
     }
 
+    function clearPqrsAlert() {
+      document.getElementById("pqrsErrorAlert").style.display = "none";
+      document.getElementById("pqrsOkAlert").style.display = "none";
+      document.getElementById("pqrsMensaje").classList.remove("error-field");
+    }
+
+    function sendPqrs() {
+      const tipo = document.getElementById("pqrsTipo").value;
+      const msgEl = document.getElementById("pqrsMensaje");
+      const msg = msgEl.value.trim();
+      if (!msg) {
+        clearPqrsAlert();
+        document.getElementById("pqrsErrorAlert").style.display = "flex";
+        msgEl.classList.add("error-field");
+        msgEl.focus();
+        return;
+      }
+      clearPqrsAlert();
+      pqrsList.unshift({
+        id: "PQRS-" + Math.floor(10 + Math.random() * 89),
+        tipo,
+        usuario: document.getElementById("topDoc").textContent,
+        fecha: "2026-12-08",
+        msg,
+        leida: false
+      });
+      msgEl.value = "";
+      document.getElementById("pqrsOkAlert").style.display = "flex";
+    }
+
+    /* ---------- PUNTO DE VENTA ---------- */
+    function renderStockEditor() {
+      const box = document.getElementById("stockListBox");
+      box.innerHTML = "";
+      productos.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div class="item-left">
+            <div class="prod-thumb"><svg width="40" height="40"><use href="#${p.img}"/></svg></div>
+            <div>
+              <strong>${p.nombre}</strong>
+              <div style="font-size:12px; color:var(--gris);">Stock actual: <strong>${p.stock}</strong> unidades</div>
+            </div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="updateStock(${idx}, -5)">-5</button>
+            <button type="button" class="qty-btn" onclick="updateStock(${idx}, 5)">+5</button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function updateStock(idx, delta) {
+      productos[idx].stock = Math.max(0, productos[idx].stock + delta);
+      renderStockEditor();
+      document.getElementById("stockSavedAlert").style.display = "flex";
+    }
+
+    function renderPuntoStats() {
+      const totalUnits = productos.reduce((sum, p) => sum + p.stock, 0);
+      document.getElementById("totalStockUnitsKpi").textContent = totalUnits;
+    }
+
+    function renderPqrsInbox() {
+      const box = document.getElementById("pqrsInboxBox");
+      box.innerHTML = pqrsList
+        .map(
+          (item, idx) => `
+          <div class="pqrs-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <strong>${item.id} · ${item.tipo} (Doc: ${item.usuario})</strong>
+              <span class="${item.leida ? "badge-ok" : "badge-err"}">${item.leida ? "Leída" : "Sin leer"}</span>
+            </div>
+            <p style="margin:8px 0; color:var(--texto); font-size:13px;">${item.msg}</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--gris);">
+              <span>Fecha: ${item.fecha}</span>
+              ${!item.leida ? `<button type="button" class="btn-mini" onclick="markPqrsRead(${idx})">Marcar como leída</button>` : ""}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function markPqrsRead(idx) {
+      pqrsList[idx].leida = true;
+      renderPqrsInbox();
+    }
+
+    /* ---------- ADMIN ---------- */
+    function renderAdminSummary() {
+      const totalConsumo = tiendasConsumo.reduce((acc, t) => acc + t.consumo, 0);
+      const blockedCount = tarjetasUsuarios.filter((c) => c.bloqueada).length;
+      document.getElementById("adminTotalConsumoKpi").textContent = formatCOP(totalConsumo);
+      document.getElementById("adminTotalCardsKpi").textContent = tarjetasUsuarios.length;
+      document.getElementById("adminBlockedCardsKpi").textContent = blockedCount;
+    }
+
+    function renderStoreConsumption() {
+      const tbody = document.getElementById("storeConsumptionBody");
+      tbody.innerHTML = tiendasConsumo
+        .map(
+          (t) => `
+          <tr>
+            <td><strong>${t.tienda}</strong></td>
+            <td>${t.pedidos}</td>
+            <td><strong>${formatCOP(t.consumo)}</strong></td>
+            <td>${formatCOP(t.asignado)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderCardsTable() {
+      const tbody = document.getElementById("cardsTableBody");
+      tbody.innerHTML = tarjetasUsuarios
+        .map(
+          (c, idx) => `
+          <tr>
+            <td><strong>${c.titular}</strong></td>
+            <td>${c.doc}</td>
+            <td>${c.tarjeta}</td>
+            <td><strong>${formatCOP(c.saldo)}</strong></td>
+            <td>
+              <span class="${c.bloqueada ? "badge-err" : "badge-ok"}">
+                ${c.bloqueada ? "Bloqueada" : "Activa"}
+              </span>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="${c.bloqueada ? "btn-mini" : "btn-danger-mini"}"
+                onclick="toggleCardBlock(${idx})"
+              >
+                ${c.bloqueada ? "Desbloquear tarjeta" : "Bloquear tarjeta"}
+              </button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function toggleCardBlock(idx) {
+      const card = tarjetasUsuarios[idx];
+      card.bloqueada = !card.bloqueada;
+      renderCardsTable();
+      const alertBox = document.getElementById("cardActionAlert");
+      document.getElementById("cardActionText").textContent =
+        "Tarjeta " + card.tarjeta + " de " + card.titular + (card.bloqueada ? " bloqueada." : " desbloqueada.");
+      alertBox.style.display = "flex";
+    }
+
+    /* ---------- REGISTRO Y RECUPERACION ---------- */
     function clearRegMessages() {
       document.getElementById("regErrorAlert").style.display = "none";
       document.getElementById("regSuccessAlert").style.display = "none";
@@ -1955,236 +2401,8 @@
       document.getElementById("recSuccessAlert").style.display = "flex";
     }
 
-    function goScreen(target) {
-      const screens = ["login", "registro", "recuperar", "app"];
-      screens.forEach((s) => {
-        const el = document.getElementById("screen-" + s);
-        if (el) el.classList.toggle("active", s === target);
-      });
-
-      if (["panel", "carrito", "turno", "historial"].includes(target)) {
-        document.getElementById("screen-app").classList.add("active");
-        const views = ["panel", "carrito", "turno", "historial"];
-        views.forEach((v) => {
-          const el = document.getElementById("view-" + v);
-          if (el) el.style.display = v === target ? "block" : "none";
-        });
-
-        document.querySelectorAll(".menu-item[data-nav]").forEach((m) => {
-          m.classList.toggle("active", m.dataset.nav === target);
-        });
-
-        renderCupoStats();
-        if (target === "panel") applyRoleView();
-        if (target === "carrito") renderProducts();
-      }
-    }
-
-    function renderCupoStats() {
-      const pct = Math.max(0, Math.min(100, Math.round((cupoDisponible / CUPO_TOTAL) * 100)));
-      document.getElementById("cupoRestanteNum").textContent = formatCOP(cupoDisponible);
-      document.getElementById("cupoBarFill").style.width = pct + "%";
-      document.getElementById("cupoPctLabel").textContent = pct + "% de tu cupo mensual disponible";
-      document.getElementById("cupoRingLabel").textContent = pct + "%";
-      document.getElementById("sideCupoText").textContent =
-        formatCOP(cupoDisponible) + " / " + formatCOP(CUPO_TOTAL);
-    }
-
-    function renderProducts() {
-      const container = document.getElementById("productsList");
-      container.innerHTML = "";
-
-      productos.forEach((p, idx) => {
-        const row = document.createElement("div");
-        row.className = "item-row";
-        row.innerHTML = `
-          <div class="item-left">
-            <div class="prod-thumb">
-              <svg width="40" height="40"><use href="#${p.img}"/></svg>
-            </div>
-            <div>
-              <strong>${p.nombre}</strong>
-              <div style="font-size:12px; color:var(--gris);">${formatCOP(p.precio)} por unidad</div>
-            </div>
-          </div>
-          <div class="qty-controls">
-            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
-            <span style="min-width:22px; text-align:center; font-weight:700;">${p.qty}</span>
-            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
-          </div>
-        `;
-        container.appendChild(row);
-      });
-
-      updateCartSummary();
-    }
-
-    function changeQty(idx, delta) {
-      const nextQty = productos[idx].qty + delta;
-      if (nextQty < 0) return;
-      productos[idx].qty = nextQty;
-      document.getElementById("cartSavedAlert").style.display = "none";
-      renderProducts();
-    }
-
-    function getCartTotal() {
-      return productos.reduce((acc, item) => acc + item.qty * item.precio, 0);
-    }
-
-    function showCartError(msg) {
-      const el = document.getElementById("cartErrorAlert");
-      document.getElementById("cartErrorText").textContent = msg;
-      el.style.display = "flex";
-    }
-
-    function clearCartError() {
-      document.getElementById("cartErrorAlert").style.display = "none";
-    }
-
-    function updateCartSummary() {
-      const total = getCartTotal();
-      const after = cupoDisponible - total;
-      const over = after < 0;
-
-      document.getElementById("cartTotal").textContent = formatCOP(total);
-      document.getElementById("currentCupoLabel").textContent = formatCOP(cupoDisponible);
-      document.getElementById("remainingCupoLabel").textContent = formatCOP(Math.max(0, after));
-
-      if (over) {
-        showCartError("El valor del carrito supera tu cupo disponible. Reduce cantidades para continuar.");
-      } else {
-        clearCartError();
-      }
-    }
-
-    function confirmCart() {
-      const total = getCartTotal();
-      if (total <= 0) {
-        showCartError("Tu carrito está vacío. Agrega al menos un producto antes de confirmar.");
-        return;
-      }
-      if (total > cupoDisponible) {
-        showCartError("El valor del carrito supera tu cupo disponible. Reduce cantidades para continuar.");
-        return;
-      }
-
-      clearCartError();
-      cupoDisponible = cupoDisponible - total;
-      productos.forEach((p) => (p.qty = 0));
-      renderCupoStats();
-      renderProducts();
-      document.getElementById("cartSavedAlert").style.display = "flex";
-
-      const tbody = document.getElementById("historyBody");
-      const tr = document.createElement("tr");
-      const code = "#FS-" + Math.floor(110 + Math.random() * 890);
-      const sede = document.getElementById("sedeSelect").value;
-      tr.innerHTML = `
-        <td><strong>${code}</strong></td>
-        <td>2026-12-08</td>
-        <td>${sede}</td>
-        <td>Carrito confirmado (${formatCOP(total)})</td>
-        <td><span class="badge-ok"><svg class="ico"><use href="#i-check"/></svg> Confirmado</span></td>
-      `;
-      tbody.prepend(tr);
-    }
-
-    function selectDeliveryMode(mode) {
-      modalidadEntrega = mode;
-      const isDomicilio = mode === "Envío a domicilio";
-      document.getElementById("modeRetiroBtn").classList.toggle("active", !isDomicilio);
-      document.getElementById("modeDomicilioBtn").classList.toggle("active", isDomicilio);
-      document.getElementById("retiroFields").style.display = isDomicilio ? "none" : "block";
-      document.getElementById("domicilioFields").style.display = isDomicilio ? "block" : "none";
-      clearTurnoError();
-    }
-
-    function selectSlot(btn, slotLabel) {
-      franjaSeleccionada = slotLabel;
-      document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    function updateSedeLabel() {
-      const sede = document.getElementById("sedeSelect").value;
-      document.getElementById("sidePuntoText").textContent = sede;
-    }
-
-    function showTurnoError(msg, fieldId) {
-      const el = document.getElementById("turnoErrorAlert");
-      document.getElementById("turnoErrorText").textContent = msg;
-      el.style.display = "flex";
-      if (fieldId) {
-        const inputEl = document.getElementById(fieldId);
-        inputEl.classList.add("error-field");
-        inputEl.focus();
-      }
-    }
-
-    function clearTurnoError() {
-      document.getElementById("turnoErrorAlert").style.display = "none";
-      ["fechaTurno", "direccionDomicilio"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove("error-field");
-      });
-    }
-
-    function confirmTurno() {
-      const sede = document.getElementById("sedeSelect").value;
-      const fechaInput = document.getElementById("fechaTurno");
-      const fecha = fechaInput.value;
-      const dirInput = document.getElementById("direccionDomicilio");
-      const refInput = document.getElementById("referenciaDomicilio");
-
-      if (modalidadEntrega === "Envío a domicilio") {
-        const dir = dirInput.value.trim();
-        if (!dir) {
-          showTurnoError("Ingresa la dirección de envío a domicilio antes de confirmar.", "direccionDomicilio");
-          return;
-        }
-      }
-
-      if (!fecha) {
-        showTurnoError("Selecciona una fecha de entrega antes de confirmar.", "fechaTurno");
-        return;
-      }
-
-      clearTurnoError();
-      const destino =
-        modalidadEntrega === "Envío a domicilio"
-          ? dirInput.value.trim() + (refInput.value.trim() ? " (" + refInput.value.trim() + ")" : "")
-          : sede;
-
-      if (modalidadEntrega === "Retiro en punto") {
-        document.getElementById("sidePuntoText").textContent = sede;
-      }
-
-      const code = "#FS-" + Math.floor(110 + Math.random() * 890);
-      document.getElementById("turnoConfirmText").textContent =
-        modalidadEntrega + " programado para " + fecha + " (" + franjaSeleccionada + ").";
-      document.getElementById("turnoConfirmAlert").style.display = "flex";
-
-      entregasPendientes.unshift({
-        code,
-        modo: modalidadEntrega,
-        destino,
-        detalle: fecha + " · " + franjaSeleccionada,
-        estado: modalidadEntrega === "Envío a domicilio" ? "En ruta" : "Pendiente"
-      });
-
-      const tbody = document.getElementById("historyBody");
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${code}</strong></td>
-        <td>${fecha}</td>
-        <td>${destino}</td>
-        <td>${modalidadEntrega} (${franjaSeleccionada})</td>
-        <td><span class="badge-ok"><svg class="ico"><use href="#i-check"/></svg> Programado</span></td>
-      `;
-      tbody.prepend(tr);
-    }
-
     setupOtpInputs();
+    buildSidebarForRole();
   </script>
 </body>
 </html>
