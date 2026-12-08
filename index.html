@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Ration Shop — Prototipo</title>
+  <title>e-Ration Shop — Prototipo Completo</title>
   <style>
     :root {
       --bosque: #0f3528;
@@ -17,6 +17,8 @@
       --gris: #5c6a63;
       --amarena: #9e472a;
       --amarena-bg: #f9ebe6;
+      --exito: #1f6e43;
+      --exito-bg: #e3f4ea;
     }
 
     * {
@@ -30,6 +32,7 @@
       color: var(--texto);
     }
 
+    /* Barra superior para cambiar de pantalla como prototipo */
     .demo-bar {
       background: #13221c;
       color: #dce7e1;
@@ -39,6 +42,9 @@
       align-items: center;
       gap: 8px;
       font-size: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
     .demo-btn {
@@ -49,12 +55,18 @@
       border-radius: 6px;
       cursor: pointer;
       font-size: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .demo-btn:hover {
+      background: #2d4b3f;
     }
 
     .demo-btn.active {
       background: var(--menta);
       color: var(--bosque);
       font-weight: 700;
+      border-color: var(--menta);
     }
 
     .screen {
@@ -66,6 +78,7 @@
       display: flex;
     }
 
+    /* ---------- 01 · INICIO DE SESION ---------- */
     .login-wrap {
       width: 100%;
       background: #faf8f3;
@@ -117,7 +130,7 @@
       color: #fff;
       border-radius: 24px;
       padding: 36px;
-      min-height: 440px;
+      min-height: 490px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -135,21 +148,22 @@
     }
 
     .login-banner h1 {
-      font-size: 42px;
-      line-height: 1.08;
+      font-size: 44px;
+      line-height: 1.06;
       margin: 14px 0;
     }
 
     .login-banner p {
       color: #cfe0d8;
       font-size: 14px;
-      max-width: 340px;
+      max-width: 360px;
+      line-height: 1.5;
     }
 
     .basket-art {
-      background: radial-gradient(circle at center, #a9cf93 0 90px, transparent 91px);
+      background: radial-gradient(circle at center, #a9cf93 0 95px, transparent 96px);
       border-radius: 18px;
-      padding: 18px;
+      padding: 22px;
       text-align: center;
     }
 
@@ -158,10 +172,11 @@
       gap: 10px;
       align-items: center;
       background: #c57b3c;
-      padding: 14px 22px;
+      padding: 16px 24px;
       border-radius: 10px 10px 24px 24px;
       color: #fff;
       font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
 
     .login-form {
@@ -178,7 +193,7 @@
     }
 
     .login-form h2 {
-      font-size: 34px;
+      font-size: 36px;
       margin: 6px 0;
     }
 
@@ -186,6 +201,7 @@
       color: var(--gris);
       font-size: 14px;
       margin-bottom: 18px;
+      line-height: 1.45;
     }
 
     .role-tabs {
@@ -253,6 +269,51 @@
       background: var(--bosque);
     }
 
+    .btn-secondary {
+      background: var(--menta-suave);
+      color: var(--bosque);
+      border: 1px solid #b9d8c3;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .otp-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .otp-box {
+      height: 44px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      border: 1px solid #d5dcd6;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .btn-soft {
+      width: 100%;
+      background: #e5ebe7;
+      color: #7c8b84;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-soft.ready {
+      background: var(--bosque);
+      color: #fff;
+    }
+
     .login-footer {
       display: flex;
       justify-content: space-between;
@@ -260,8 +321,9 @@
       color: var(--gris);
     }
 
+    /* ---------- LAYOUT INTERNO (02 a 05) ---------- */
     .sidebar {
-      width: 235px;
+      width: 240px;
       background: var(--bosque);
       color: #fff;
       padding: 20px 14px;
@@ -289,14 +351,16 @@
       font-size: 10px;
       letter-spacing: 1px;
       color: #8fb0a2;
-      padding: 0 10px 8px;
+      padding: 10px 10px 8px;
       font-weight: 700;
+      text-transform: uppercase;
     }
 
     .menu-item {
       width: 100%;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
       border: none;
@@ -307,6 +371,10 @@
       text-align: left;
       cursor: pointer;
       margin-bottom: 4px;
+    }
+
+    .menu-item:hover {
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .menu-item.active {
@@ -334,6 +402,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .topbar {
@@ -344,13 +413,16 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .user-chip {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       color: var(--gris);
+      flex-wrap: wrap;
     }
 
     .avatar-chip {
@@ -358,7 +430,7 @@
       color: var(--bosque);
       padding: 5px 12px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .page {
@@ -372,6 +444,7 @@
       margin: 4px 0 6px;
     }
 
+    /* 02 · Panel principal */
     .cupo-banner {
       background: var(--bosque);
       color: #fff;
@@ -397,7 +470,7 @@
     }
 
     .bar-track {
-      height: 6px;
+      height: 7px;
       width: 320px;
       max-width: 100%;
       background: #265947;
@@ -408,19 +481,20 @@
 
     .bar-fill {
       height: 100%;
-      width: 75%;
+      width: 77%;
       background: var(--menta);
+      transition: width 0.25s ease;
     }
 
     .grain-ring {
-      width: 120px;
-      height: 120px;
+      width: 126px;
+      height: 126px;
       border-radius: 50%;
       border: 1px solid rgba(207, 233, 184, 0.35);
       display: grid;
       place-items: center;
       background: radial-gradient(circle, rgba(207, 233, 184, 0.18), transparent 70%);
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--menta);
       flex-shrink: 0;
@@ -438,6 +512,13 @@
       border: 1px solid var(--borde);
       border-radius: 16px;
       padding: 18px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 53, 40, 0.06);
     }
 
     .quick-card h3 {
@@ -449,12 +530,145 @@
       margin: 0;
       color: var(--gris);
       font-size: 13px;
+      line-height: 1.45;
     }
 
-    @media (max-width: 860px) {
+    /* 03 · Canasta */
+    .basket-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .card-box {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--borde);
+      gap: 12px;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: var(--crema);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      background: var(--menta-suave);
+    }
+
+    .alert-warn {
+      background: var(--amarena-bg);
+      color: var(--amarena);
+      border: 1px solid #e6bfb2;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 10px 0;
+      display: none;
+    }
+
+    .alert-ok {
+      background: var(--exito-bg);
+      color: var(--exito);
+      border: 1px solid #bce3cb;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 12px 0;
+      display: none;
+    }
+
+    /* 04 · Agenda */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+
+    .slot-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .slot-btn.active {
+      background: var(--bosque);
+      color: #fff;
+      border-color: var(--bosque);
+    }
+
+    /* 05 · Historial */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--blanco);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+    }
+
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--borde);
+      font-size: 13px;
+    }
+
+    th {
+      background: #f1f4f1;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gris);
+    }
+
+    .badge-ok {
+      background: var(--exito-bg);
+      color: var(--exito);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
       .login-grid,
       .quick-grid,
-      .cupo-banner {
+      .cupo-banner,
+      .basket-layout,
+      .slot-grid {
         grid-template-columns: 1fr;
         flex-direction: column;
         align-items: flex-start;
@@ -463,16 +677,24 @@
       .sidebar {
         display: none;
       }
+
+      .login-wrap {
+        padding: 20px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    <strong>e-Ration Shop</strong>
-    <button class="demo-btn active" onclick="showScreen('login', this)">01 · Inicio de sesión</button>
-    <button class="demo-btn" onclick="showScreen('panel', this)">02 · Panel principal</button>
+    <strong>e-Ration Shop · Prototipo:</strong>
+    <button type="button" class="demo-btn active" data-screen="login" onclick="goScreen('login')">01 · Inicio</button>
+    <button type="button" class="demo-btn" data-screen="panel" onclick="goScreen('panel')">02 · Panel</button>
+    <button type="button" class="demo-btn" data-screen="canasta" onclick="goScreen('canasta')">03 · Canasta</button>
+    <button type="button" class="demo-btn" data-screen="turno" onclick="goScreen('turno')">04 · Turno</button>
+    <button type="button" class="demo-btn" data-screen="historial" onclick="goScreen('historial')">05 · Historial</button>
   </div>
 
+  <!-- 01 · INICIO DE SESION -->
   <section id="screen-login" class="screen active">
     <div class="login-wrap">
       <div class="login-header">
@@ -488,7 +710,7 @@
           <div>
             <span class="pill-dark">CICLO DE RACIONES ACTIVO</span>
             <h1>Tu canasta mensual, clara y sin filas.</h1>
-            <p>Consulta tu cupo asignado, revisa los productos disponibles y organiza tu entrega.</p>
+            <p>Consulta tu cupo asignado, arma tu canasta básica, agenda tu retiro y revisa el historial de entregas.</p>
           </div>
           <div class="basket-art">
             <div class="basket-box">Arroz · Fríjol · Aceite · Panela</div>
@@ -498,122 +720,405 @@
         <div class="login-form">
           <div class="eyebrow">Acceso al portal</div>
           <h2>Iniciar sesión</h2>
-          <p class="sub">Selecciona tu rol para revisar el prototipo.</p>
+          <p class="sub">Selecciona tu perfil, ingresa tu documento y valida el código de acceso.</p>
 
           <div class="role-tabs">
-            <button type="button" class="role-tab active" onclick="selectRole(this)">Beneficiario</button>
-            <button type="button" class="role-tab" onclick="selectRole(this)">Punto</button>
-            <button type="button" class="role-tab" onclick="selectRole(this)">Admin</button>
+            <button type="button" class="role-tab active" onclick="selectRole(this, 'Beneficiario')">Beneficiario</button>
+            <button type="button" class="role-tab" onclick="selectRole(this, 'Punto')">Punto</button>
+            <button type="button" class="role-tab" onclick="selectRole(this, 'Admin')">Admin</button>
           </div>
 
           <label class="field-label" for="docInput">Documento o correo</label>
-          <input id="docInput" class="input-box" type="text" placeholder="Ej. 1052345678" />
-          <div class="hint">Ingresa cualquier dato de prueba para entrar al panel.</div>
+          <input id="docInput" class="input-box" type="text" placeholder="Ej. 1052345678" value="1052345678" />
+          <div class="hint">Código de demostración: <strong>123456</strong> (o escribe 6 dígitos cualquiera).</div>
 
-          <button type="button" class="btn-primary" onclick="goToPanel()">Continuar</button>
+          <label class="field-label">Código de verificación (OTP)</label>
+          <div class="otp-row" id="otpGroup">
+            <input class="otp-box" maxlength="1" value="1" oninput="handleOtp()" />
+            <input class="otp-box" maxlength="1" value="2" oninput="handleOtp()" />
+            <input class="otp-box" maxlength="1" value="3" oninput="handleOtp()" />
+            <input class="otp-box" maxlength="1" value="4" oninput="handleOtp()" />
+            <input class="otp-box" maxlength="1" value="5" oninput="handleOtp()" />
+            <input class="otp-box" maxlength="1" value="6" oninput="handleOtp()" />
+          </div>
+
+          <button type="button" id="loginSubmitBtn" class="btn-soft ready" onclick="loginAndEnter()">Ingresar al panel</button>
         </div>
       </div>
 
       <div class="login-footer">
         <span>Sistema de raciones comunitarias</span>
-        <span>Versión de demostración</span>
+        <span>Versión interactiva para sustentación</span>
       </div>
     </div>
   </section>
 
-  <section id="screen-panel" class="screen">
+  <!-- SHELL INTERNO (02 a 05) -->
+  <section id="screen-app" class="screen">
     <aside class="sidebar">
       <div>
         <div class="side-brand">
           <div class="logo-icon">eR</div>
           <span>e-Ration Shop</span>
         </div>
-        <div class="side-sec">Menú</div>
-        <button type="button" class="menu-item active">Panel principal</button>
-        <button type="button" class="menu-item" onclick="goToLogin()">Cerrar sesión</button>
+
+        <div class="side-sec">Navegación</div>
+        <button type="button" class="menu-item active" data-nav="panel" onclick="goScreen('panel')">
+          <span>02 · Panel principal</span>
+        </button>
+        <button type="button" class="menu-item" data-nav="canasta" onclick="goScreen('canasta')">
+          <span>03 · Armar canasta</span>
+        </button>
+        <button type="button" class="menu-item" data-nav="turno" onclick="goScreen('turno')">
+          <span>04 · Agendar turno</span>
+        </button>
+        <button type="button" class="menu-item" data-nav="historial" onclick="goScreen('historial')">
+          <span>05 · Historial</span>
+        </button>
+
+        <div class="side-sec">Sesión</div>
+        <button type="button" class="menu-item" onclick="goScreen('login')">
+          <span>Cerrar sesión</span>
+        </button>
       </div>
+
       <div>
         <div class="side-card">
-          <small>Estado del cupo</small>
-          <strong>Activo · Ciclo actual</strong>
+          <small>Cupo mensual restante</small>
+          <strong id="sideCupoText">18.5 kg / 24.0 kg</strong>
+        </div>
+        <div class="side-card">
+          <small>Punto asignado</small>
+          <strong id="sidePuntoText">Centro Norte</strong>
         </div>
       </div>
     </aside>
 
     <div class="content-area">
       <div class="topbar">
-        <span>Resumen de ración</span>
+        <span>Ciclo actual: Diciembre 2026</span>
         <div class="user-chip">
-          <span>Punto: Centro Norte</span>
-          <span class="avatar-chip" id="userBadge">Beneficiario</span>
+          <span>Doc: <strong id="topDoc">1052345678</strong></span>
+          <span class="avatar-chip" id="topRole">Beneficiario</span>
         </div>
       </div>
 
-      <div class="page">
+      <!-- 02 · PANEL PRINCIPAL -->
+      <div id="view-panel" class="page">
         <div class="eyebrow">Panel principal</div>
         <h1>Bienvenido a e-Ration Shop</h1>
-        <p class="sub">Revisa tu cupo disponible y las acciones principales del ciclo.</p>
+        <p class="sub">Revisa tu cupo disponible y accede directamente a cada módulo del proceso.</p>
 
         <div class="cupo-banner">
           <div>
             <span class="pill-dark">CUPO DISPONIBLE</span>
-            <div class="cupo-big">18.5 <span>kg / 24 kg</span></div>
+            <div class="cupo-big"><span id="cupoRestanteNum">18.5</span> <span>kg / 24.0 kg</span></div>
             <div class="bar-track">
-              <div class="bar-fill"></div>
+              <div class="bar-fill" id="cupoBarFill"></div>
             </div>
-            <small>75 % restante para reclamar este mes</small>
+            <small id="cupoPctLabel">77% disponible para este ciclo</small>
           </div>
-          <div class="grain-ring">75%</div>
+          <div class="grain-ring" id="cupoRingLabel">77%</div>
         </div>
 
         <div class="quick-grid">
-          <div class="quick-card">
-            <div class="eyebrow">01 · Canasta</div>
-            <h3>Productos básicos</h3>
-            <p>Granos, aceite, panela y alimentos secos asignados al núcleo familiar.</p>
+          <div class="quick-card" onclick="goScreen('canasta')">
+            <div class="eyebrow">03 · Canasta</div>
+            <h3>Armar canasta</h3>
+            <p>Selecciona granos, aceite, panela y alimentos básicos dentro de tu cupo.</p>
           </div>
-          <div class="quick-card">
-            <div class="eyebrow">02 · Turno</div>
-            <h3>Agenda de entrega</h3>
-            <p>Consulta el horario asignado en el punto de distribución autorizado.</p>
+          <div class="quick-card" onclick="goScreen('turno')">
+            <div class="eyebrow">04 · Turno</div>
+            <h3>Agendar retiro</h3>
+            <p>Elige sede, fecha y hora para reclamar tu ración sin filas.</p>
           </div>
-          <div class="quick-card">
-            <div class="eyebrow">03 · Historial</div>
-            <h3>Entregas anteriores</h3>
-            <p>Verifica los comprobantes y fechas de retiro de meses previos.</p>
+          <div class="quick-card" onclick="goScreen('historial')">
+            <div class="eyebrow">05 · Historial</div>
+            <h3>Ver entregas</h3>
+            <p>Consulta el registro de entregas realizadas y comprobantes del ciclo.</p>
           </div>
         </div>
+      </div>
+
+      <!-- 03 · CANASTA -->
+      <div id="view-canasta" class="page" style="display: none;">
+        <div class="eyebrow">Selección de productos</div>
+        <h1>Armar canasta básica</h1>
+        <p class="sub">Ajusta las unidades de cada producto sin exceder tu cupo disponible.</p>
+
+        <div class="basket-layout">
+          <div class="card-box" id="productsList"></div>
+
+          <div class="card-box">
+            <div class="eyebrow">Resumen de canasta</div>
+            <h3 style="margin: 6px 0 12px;">Peso seleccionado</h3>
+            <p style="margin: 4px 0;"><strong>Total canasta:</strong> <span id="basketKg">0.0</span> kg</p>
+            <p style="margin: 4px 0;"><strong>Cupo máximo ciclo:</strong> 24.0 kg</p>
+            <p style="margin: 4px 0;"><strong>Cupo restante tras envío:</strong> <span id="remainingAfterKg">18.5</span> kg</p>
+
+            <div class="alert-warn" id="overQuotaAlert">
+              Superaste el cupo disponible. Reduce cantidades para continuar.
+            </div>
+            <div class="alert-ok" id="basketSavedAlert">
+              Canasta guardada. Ya puedes agendar tu turno de retiro.
+            </div>
+
+            <button type="button" class="btn-primary" style="margin-top: 12px;" onclick="saveBasket()">
+              Confirmar canasta
+            </button>
+            <button type="button" class="btn-secondary" style="width: 100%; margin-top: 8px;" onclick="goScreen('turno')">
+              Ir a agendar turno
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 · AGENDA DE TURNO -->
+      <div id="view-turno" class="page" style="display: none;">
+        <div class="eyebrow">Programación de retiro</div>
+        <h1>Agendar turno de entrega</h1>
+        <p class="sub">Selecciona el punto de distribución y la franja horaria de tu preferencia.</p>
+
+        <div class="card-box" style="max-width: 680px;">
+          <label class="field-label" for="sedeSelect">Punto de distribución</label>
+          <select id="sedeSelect" class="input-box" onchange="updateSedeLabel()">
+            <option value="Centro Norte">Centro Norte — Cra. 11 # 18-40</option>
+            <option value="Plaza Central">Plaza Central — Calle 20 # 9-15</option>
+            <option value="Sur Oriental">Sur Oriental — Av. Colón # 4-22</option>
+          </select>
+
+          <label class="field-label" for="fechaTurno">Fecha de retiro</label>
+          <input id="fechaTurno" type="date" class="input-box" value="2026-12-12" />
+
+          <label class="field-label">Franja horaria disponible</label>
+          <div class="slot-grid" id="slotGrid">
+            <button type="button" class="slot-btn active" onclick="selectSlot(this, '08:00 AM - 09:30 AM')">08:00 - 09:30</button>
+            <button type="button" class="slot-btn" onclick="selectSlot(this, '09:30 AM - 11:00 AM')">09:30 - 11:00</button>
+            <button type="button" class="slot-btn" onclick="selectSlot(this, '02:00 PM - 03:30 PM')">14:00 - 15:30</button>
+          </div>
+
+          <div class="alert-ok" id="turnoConfirmAlert">
+            Turno agendado correctamente y registrado en tu historial.
+          </div>
+
+          <button type="button" class="btn-primary" onclick="confirmTurno()">Confirmar turno</button>
+        </div>
+      </div>
+
+      <!-- 05 · HISTORIAL -->
+      <div id="view-historial" class="page" style="display: none;">
+        <div class="eyebrow">Trazabilidad y comprobantes</div>
+        <h1>Historial de entregas y turnos</h1>
+        <p class="sub">Consulta los movimientos registrados para tu núcleo beneficiario.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Fecha</th>
+              <th>Punto</th>
+              <th>Detalle</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr>
+              <td>#ER-104</td>
+              <td>2026-11-10</td>
+              <td>Centro Norte</td>
+              <td>Canasta básica (5.5 kg)</td>
+              <td><span class="badge-ok">Entregado</span></td>
+            </tr>
+            <tr>
+              <td>#ER-098</td>
+              <td>2026-10-12</td>
+              <td>Centro Norte</td>
+              <td>Canasta básica (6.0 kg)</td>
+              <td><span class="badge-ok">Entregado</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <script>
-    function showScreen(name, btn) {
-      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-      const target = document.getElementById("screen-" + name);
-      if (target) target.classList.add("active");
+    const MAX_CUPO = 24.0;
+    let cupoDisponible = 18.5;
+    let rolActual = "Beneficiario";
+    let franjaSeleccionada = "08:00 AM - 09:30 AM";
 
-      if (btn) {
-        document.querySelectorAll(".demo-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-      }
-    }
+    const productos = [
+      { id: "arroz", nombre: "Arroz blanco (bolsa)", peso: 2.0, qty: 1 },
+      { id: "frijol", nombre: "Fríjol cargamanto (bolsa)", peso: 1.5, qty: 1 },
+      { id: "aceite", nombre: "Aceite vegetal (botella)", peso: 1.0, qty: 1 },
+      { id: "panela", nombre: "Panela en bloque", peso: 1.0, qty: 0 },
+      { id: "lenteja", nombre: "Lenteja seleccionada", peso: 1.0, qty: 0 }
+    ];
 
-    function selectRole(tab) {
+    function selectRole(btn, role) {
+      rolActual = role;
       document.querySelectorAll(".role-tab").forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      const badge = document.getElementById("userBadge");
-      if (badge) badge.textContent = tab.textContent.trim();
+      btn.classList.add("active");
     }
 
-    function goToPanel() {
-      const panelBtn = document.querySelectorAll(".demo-btn")[1];
-      showScreen("panel", panelBtn);
+    function handleOtp() {
+      const boxes = [...document.querySelectorAll(".otp-box")];
+      const filled = boxes.every((b) => b.value.trim().length === 1);
+      const submitBtn = document.getElementById("loginSubmitBtn");
+      submitBtn.classList.toggle("ready", filled);
     }
 
-    function goToLogin() {
-      const loginBtn = document.querySelectorAll(".demo-btn")[0];
-      showScreen("login", loginBtn);
+    function loginAndEnter() {
+      const docVal = document.getElementById("docInput").value.trim() || "1052345678";
+      document.getElementById("topDoc").textContent = docVal;
+      document.getElementById("topRole").textContent = rolActual;
+      goScreen("panel");
+    }
+
+    function goScreen(target) {
+      const loginScreen = document.getElementById("screen-login");
+      const appScreen = document.getElementById("screen-app");
+
+      document.querySelectorAll(".demo-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.screen === target);
+      });
+
+      if (target === "login") {
+        loginScreen.classList.add("active");
+        appScreen.classList.remove("active");
+        return;
+      }
+
+      loginScreen.classList.remove("active");
+      appScreen.classList.add("active");
+
+      const views = ["panel", "canasta", "turno", "historial"];
+      views.forEach((v) => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.style.display = v === target ? "block" : "none";
+      });
+
+      document.querySelectorAll(".menu-item[data-nav]").forEach((m) => {
+        m.classList.toggle("active", m.dataset.nav === target);
+      });
+
+      renderCupoStats();
+      if (target === "canasta") renderProducts();
+    }
+
+    function renderCupoStats() {
+      const pct = Math.max(0, Math.min(100, Math.round((cupoDisponible / MAX_CUPO) * 100)));
+      document.getElementById("cupoRestanteNum").textContent = cupoDisponible.toFixed(1);
+      document.getElementById("cupoBarFill").style.width = pct + "%";
+      document.getElementById("cupoPctLabel").textContent = pct + "% disponible para este ciclo";
+      document.getElementById("cupoRingLabel").textContent = pct + "%";
+      document.getElementById("sideCupoText").textContent =
+        cupoDisponible.toFixed(1) + " kg / " + MAX_CUPO.toFixed(1) + " kg";
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("productsList");
+      container.innerHTML = "";
+
+      productos.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div>
+            <strong>${p.nombre}</strong>
+            <div style="font-size:12px; color:var(--gris);">${p.peso.toFixed(1)} kg por unidad</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span style="min-width:20px; text-align:center; font-weight:700;">${p.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      updateBasketSummary();
+    }
+
+    function changeQty(idx, delta) {
+      const nextQty = productos[idx].qty + delta;
+      if (nextQty < 0) return;
+      productos[idx].qty = nextQty;
+      document.getElementById("basketSavedAlert").style.display = "none";
+      renderProducts();
+    }
+
+    function getBasketWeight() {
+      return productos.reduce((acc, item) => acc + item.qty * item.peso, 0);
+    }
+
+    function updateBasketSummary() {
+      const totalKg = getBasketWeight();
+      const afterKg = cupoDisponible - totalKg;
+      const over = afterKg < 0;
+
+      document.getElementById("basketKg").textContent = totalKg.toFixed(1);
+      document.getElementById("remainingAfterKg").textContent = Math.max(0, afterKg).toFixed(1);
+      document.getElementById("overQuotaAlert").style.display = over ? "block" : "none";
+    }
+
+    function saveBasket() {
+      const totalKg = getBasketWeight();
+      if (totalKg <= 0) return;
+      if (totalKg > cupoDisponible) {
+        document.getElementById("overQuotaAlert").style.display = "block";
+        return;
+      }
+
+      cupoDisponible = Number((cupoDisponible - totalKg).toFixed(1));
+      productos.forEach((p) => (p.qty = 0));
+      renderCupoStats();
+      renderProducts();
+      document.getElementById("basketSavedAlert").style.display = "block";
+
+      const tbody = document.getElementById("historyBody");
+      const tr = document.createElement("tr");
+      const code = "#ER-" + Math.floor(110 + Math.random() * 890);
+      const sede = document.getElementById("sedeSelect").value;
+      tr.innerHTML = `
+        <td>${code}</td>
+        <td>2026-12-08</td>
+        <td>${sede}</td>
+        <td>Canasta reservada (${totalKg.toFixed(1)} kg)</td>
+        <td><span class="badge-ok">Reservado</span></td>
+      `;
+      tbody.prepend(tr);
+    }
+
+    function selectSlot(btn, slotLabel) {
+      franjaSeleccionada = slotLabel;
+      document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function updateSedeLabel() {
+      const sede = document.getElementById("sedeSelect").value;
+      document.getElementById("sidePuntoText").textContent = sede;
+    }
+
+    function confirmTurno() {
+      const sede = document.getElementById("sedeSelect").value;
+      const fecha = document.getElementById("fechaTurno").value || "2026-12-12";
+      document.getElementById("sidePuntoText").textContent = sede;
+      document.getElementById("turnoConfirmAlert").style.display = "block";
+
+      const tbody = document.getElementById("historyBody");
+      const tr = document.createElement("tr");
+      const code = "#ER-" + Math.floor(110 + Math.random() * 890);
+      tr.innerHTML = `
+        <td>${code}</td>
+        <td>${fecha}</td>
+        <td>${sede}</td>
+        <td>Turno asignado (${franjaSeleccionada})</td>
+        <td><span class="badge-ok">Agendado</span></td>
+      `;
+      tbody.prepend(tr);
     }
   </script>
 </body>
